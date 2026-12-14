@@ -24,11 +24,29 @@ f2 +9999
 save restored.wav
 text мель
 save next.wav
+text пробел
+save tap.wav
+range 65 75
+show AV af
+av +20
++
+save open.wav
+text щит
+save hiss.wav
+range 30 80
+af -3
+-
+a4f -5
+f4 -50
+af 0 +90
+save quiet.wav
 q
 """
-    subprocess.run([sys.executable, "-X", "utf8", editor, "угол", "--no-play",
-                    "--probe", probe, "--player", player], cwd=work, check=True,
-                   input=commands.encode("utf-8"), stdout=subprocess.PIPE, timeout=60)
+    result = subprocess.run([sys.executable, "-X", "utf8", editor, "угол", "--no-play",
+                             "--probe", probe, "--player", player], cwd=work, check=True,
+                            input=commands.encode("utf-8"), stdout=subprocess.PIPE, timeout=60)
+    if "мс AV AF" not in result.stdout.decode("utf-8"):
+        raise SystemExit("tune: show did not report the requested columns")
 
     def frames(name):
         table = (work / (name + ".tsv")).read_text().splitlines()
@@ -47,7 +65,19 @@ q
         raise SystemExit("tune: undo or rejection of an invalid edit changed A")
     if len(frames("next")) >= len(expected) or not any(samples("next")):
         raise SystemExit("tune: new text appended to the old frames or gave silence")
-    print("tune: range, ramp, increment, undo, invalid edit, new text and WAV passed")
+    expected = frames("tap")
+    for row in expected[13:15]:
+        row[2] += 21  # AV
+    if frames("open") != expected or samples("open") == samples("tap"):
+        raise SystemExit("tune: changing the voicing of р failed")
+    expected = frames("hiss")
+    for row in expected[6:16]:
+        row[8] -= 4   # AF
+        row[38] -= 5  # A4F
+        row[17] -= 50  # F4
+    if frames("quiet") != expected or samples("quiet") == samples("hiss"):
+        raise SystemExit("tune: frication, frequency edit or ramp rejection failed")
+    print("tune: range, ramp, levels, increment, undo, invalid edit, new text and WAV passed")
 
 
 if __name__ == "__main__":
