@@ -7332,7 +7332,7 @@ rule insert_point_digits takes 4
   call get_parm addr c100 arg 3 -6
   call fence 0 sym eti_null
   call lpta_rpta_loadp addr c120 addr c110
-  call insert_2pt_s 1 6 sym eti_s_1be339 0
+  call insert_2pt_s 1 7 sym ru_decimal_point 0
   if answer is 0
     go to p113a42
   end

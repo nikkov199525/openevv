@@ -1185,6 +1185,9 @@ label L0 was _insert_acoustic_vals
   call ZZfence_null arity 1 depth 1
   push state 0
   call ZZstarttest1 arity 1 depth 2
+  push state 0
+  call ru_adjust_locus arity 1 depth 3
+  popreg r1
   load movl state 3080 into r0
   push state 3080
   load movl state 3076 into r0

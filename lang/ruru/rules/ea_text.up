@@ -42,12 +42,32 @@ end
 # of eng_char_name, which knows the bytes Russian's letters took as the
 # accented letters they were -- в alone was a circumflex -- so the call
 # that reached it reaches this, which lays the letter's own name down in
-# its place for a Russian letter, and a symbol's Russian name for a symbol,
-# and hands any other character on. The
-# name is letters, read back as a word; a vowel's name is the vowel.
+# its place for a Russian letter, digit or symbol, and hands any other
+# character on. The name is letters, read back as a word.
 rule ru_char_name takes 3 from ea_text.obj
   afresh
+  local digit
   call ZZfence_null
+  # Spelling bypasses ru_digits_to_words. Give ru_digit the trailing
+  # space it expands, consuming just the character between the two points.
+  call lpta_loadp arg 1
+  call setscan_r 1
+  if answer is 0
+    call testFldeq 1 3 2                 # digit
+    if answer is 0
+      call ru_scan_digit
+      set digit to answer
+      if digit is less than 10
+        call lpta_rpta_loadp arg 1 arg 2
+        call insert_2pt_s 1 1 sym ru_space 0
+        if answer is not 0
+          give up
+        end
+        call ru_digit arg 2 digit
+        match
+      end
+    end
+  end
   call lpta_loadp arg 1                 # а: а
   call setscan_r 1
   if answer is 0
@@ -425,6 +445,19 @@ rule ru_char_name takes 3 from ea_text.obj
       give up
     end
   end
+  call lpta_loadp arg 1                 # ъ: твёрдый знак
+  call setscan_r 1
+  if answer is 0
+    call test_string_s 1 1 sym ru_lt_d1
+    if answer is 0
+      call lpta_rpta_loadp arg 1 arg 2
+      call insert_2pt_s 1 12 sym ru_name_d1 0
+      if answer is 0
+        match
+      end
+      give up
+    end
+  end
   call lpta_loadp arg 1                 # э: э
   call setscan_r 1
   if answer is 0
@@ -465,333 +498,391 @@ rule ru_char_name takes 3 from ea_text.obj
     end
   end
   # ---- symbols, by their Russian names
-  call lpta_loadp arg 1                 # '%': процент
-  call setscan_r 1
+  call ru_named_symbol arg 1 arg 2
   if answer is 0
-    call test_string_s 1 1 sym ru_sym_57
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 7 sym ru_symname_57 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '+': плюс
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_56
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 4 sym ru_symname_56 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '=': равно
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_59
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 5 sym ru_symname_59 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '@': собака
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_4f
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 6 sym ru_symname_4f 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '#': решётка
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_4a
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 7 sym ru_symname_4a 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '$': доллар
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_55
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 6 sym ru_symname_55 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '\x80': евро
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_a2
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 4 sym ru_symname_a2 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '&': амперсанд
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_5b
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 9 sym ru_symname_5b 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '*': звёздочка
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_4e
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 9 sym ru_symname_4e 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '/': слэш
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_58
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 4 sym ru_symname_58 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '\\': обратный слэш
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_5d
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 13 sym ru_symname_5d 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '|': вертикальная черта
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_5c
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 18 sym ru_symname_5c 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '~': тильда
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_4d
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 6 sym ru_symname_4d 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '^': крышка
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_5a
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 6 sym ru_symname_5a 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '_': подчёркивание
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_4b
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 13 sym ru_symname_4b 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '<': меньше
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_5e
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 6 sym ru_symname_5e 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '>': больше
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_5f
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 6 sym ru_symname_5f 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '§': параграф
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_c7
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 8 sym ru_symname_c7 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '°': градус
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_b5
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 6 sym ru_symname_b5 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '©': копирайт
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_c8
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 8 sym ru_symname_c8 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '®': зарегистрированный знак
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_cb
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 23 sym ru_symname_cb 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '\x99': торговая марка
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_c2
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 14 sym ru_symname_c2 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '\x95': точка списка
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_c1
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 12 sym ru_symname_c1 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '¦': номер
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_c6
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 5 sym ru_symname_c6 0
-      if answer is 0
-        match
-      end
-      give up
-    end
-  end
-  call lpta_loadp arg 1                 # '¤': рубль
-  call setscan_r 1
-  if answer is 0
-    call test_string_s 1 1 sym ru_sym_c5
-    if answer is 0
-      call lpta_rpta_loadp arg 1 arg 2
-      call insert_2pt_s 1 5 sym ru_symname_c5 0
-      if answer is 0
-        match
-      end
-      give up
-    end
+    match
   end
   # ---- end of symbols
   call eng_char_name arg 1 arg 2
+  if answer is 0
+    match
+  end
+  give up
+end
+
+# Names selected by the input alphabet, after the normalizer decides
+# whether punctuation should be spoken at all. The entry and exit points
+# delimit one character, including in a run spelled with ts2.
+rule ru_named_symbol takes 3 from ea_text.obj
+  afresh
+  local name
+  local size
+  call ZZfence_null
+  call lpta_loadp arg 1
+  call setscan_r 1
+  if answer is not 0
+    give up
+  end
+  call testFldeq 1 0 63                        # дефи́с
+  if answer is 0
+    set name to sym ru_symname_3f
+    # A sign immediately before a number, including a negative value.
+    call lpta_loadp arg 2
+    call setscan_r 1
+    if answer is 0
+      call testFldeq 1 3 2
+      if answer is 0
+        set name to sym ru_minus
+      end
+    end
+    go to emit
+  end
+  call testFldeq 1 0 64                        # запята́я
+  if answer is 0
+    set name to sym ru_symname_40
+    go to emit
+  end
+  call testFldeq 1 0 65                        # то́чка
+  if answer is 0
+    set name to sym ru_symname_41
+    go to emit
+  end
+  call testFldeq 1 0 66                        # вопроси́тельный знак
+  if answer is 0
+    set name to sym ru_symname_42
+    go to emit
+  end
+  call testFldeq 1 0 67                        # двоето́чие
+  if answer is 0
+    set name to sym ru_symname_43
+    go to emit
+  end
+  call testFldeq 1 0 68                        # то́чка с запято́й
+  if answer is 0
+    set name to sym ru_symname_44
+    go to emit
+  end
+  call testFldeq 1 0 69                        # восклица́тельный знак
+  if answer is 0
+    set name to sym ru_symname_45
+    go to emit
+  end
+  call testFldeq 1 0 70                        # ле́вая ско́бка
+  if answer is 0
+    set name to sym ru_symname_46
+    go to emit
+  end
+  call testFldeq 1 0 71                        # пра́вая ско́бка
+  if answer is 0
+    set name to sym ru_symname_47
+    go to emit
+  end
+  call testFldeq 1 0 73                        # апостро́ф
+  if answer is 0
+    set name to sym ru_symname_49
+    go to emit
+  end
+  call testFldeq 1 0 74                        # решётка
+  if answer is 0
+    set name to sym ru_symname_4a
+    go to emit
+  end
+  call testFldeq 1 0 75                        # подчёркивание
+  if answer is 0
+    set name to sym ru_symname_4b
+    go to emit
+  end
+  call testFldeq 1 0 76                        # обра́тная кавы́чка
+  if answer is 0
+    set name to sym ru_symname_4c
+    go to emit
+  end
+  call testFldeq 1 0 77                        # тильда
+  if answer is 0
+    set name to sym ru_symname_4d
+    go to emit
+  end
+  call testFldeq 1 0 78                        # звёздочка
+  if answer is 0
+    set name to sym ru_symname_4e
+    go to emit
+  end
+  call testFldeq 1 0 79                        # собака
+  if answer is 0
+    set name to sym ru_symname_4f
+    go to emit
+  end
+  call testFldeq 1 0 80                        # ле́вая квадра́тная ско́бка
+  if answer is 0
+    set name to sym ru_symname_50
+    go to emit
+  end
+  call testFldeq 1 0 81                        # пра́вая квадра́тная ско́бка
+  if answer is 0
+    set name to sym ru_symname_51
+    go to emit
+  end
+  call testFldeq 1 0 82                        # ле́вая фигу́рная ско́бка
+  if answer is 0
+    set name to sym ru_symname_52
+    go to emit
+  end
+  call testFldeq 1 0 83                        # пра́вая фигу́рная ско́бка
+  if answer is 0
+    set name to sym ru_symname_53
+    go to emit
+  end
+  call testFldeq 1 0 84                        # обра́тная кавы́чка
+  if answer is 0
+    set name to sym ru_symname_4c
+    go to emit
+  end
+  call testFldeq 1 0 85                        # доллар
+  if answer is 0
+    set name to sym ru_symname_55
+    go to emit
+  end
+  call testFldeq 1 0 86                        # плюс
+  if answer is 0
+    set name to sym ru_symname_56
+    go to emit
+  end
+  call testFldeq 1 0 87                        # процент
+  if answer is 0
+    set name to sym ru_symname_57
+    go to emit
+  end
+  call testFldeq 1 0 88                        # слэш
+  if answer is 0
+    set name to sym ru_symname_58
+    go to emit
+  end
+  call testFldeq 1 0 89                        # равно
+  if answer is 0
+    set name to sym ru_symname_59
+    go to emit
+  end
+  call testFldeq 1 0 90                        # крышка
+  if answer is 0
+    set name to sym ru_symname_5a
+    go to emit
+  end
+  call testFldeq 1 0 91                        # амперсанд
+  if answer is 0
+    set name to sym ru_symname_5b
+    go to emit
+  end
+  call testFldeq 1 0 92                        # вертикальная черта́
+  if answer is 0
+    set name to sym ru_symname_5c
+    go to emit
+  end
+  call testFldeq 1 0 93                        # обратный слэш
+  if answer is 0
+    set name to sym ru_symname_5d
+    go to emit
+  end
+  call testFldeq 1 0 94                        # меньше
+  if answer is 0
+    set name to sym ru_symname_5e
+    go to emit
+  end
+  call testFldeq 1 0 95                        # больше
+  if answer is 0
+    set name to sym ru_symname_5f
+    go to emit
+  end
+  call testFldeq 1 0 96                        # кавы́чка
+  if answer is 0
+    set name to sym ru_symname_60
+    go to emit
+  end
+  call testFldeq 1 0 162                        # евро
+  if answer is 0
+    set name to sym ru_symname_a2
+    go to emit
+  end
+  call testFldeq 1 0 163                        # цент
+  if answer is 0
+    set name to sym ru_symname_a3
+    go to emit
+  end
+  call testFldeq 1 0 164                        # фунт
+  if answer is 0
+    set name to sym ru_symname_a4
+    go to emit
+  end
+  call testFldeq 1 0 165                        # ие́на
+  if answer is 0
+    set name to sym ru_symname_a5
+    go to emit
+  end
+  call testFldeq 1 0 166                        # многото́чие
+  if answer is 0
+    set name to sym ru_symname_a6
+    go to emit
+  end
+  call testFldeq 1 0 167                        # открыва́ющая кавы́чка
+  if answer is 0
+    set name to sym ru_symname_a7
+    go to emit
+  end
+  call testFldeq 1 0 168                        # закрыва́ющая кавы́чка
+  if answer is 0
+    set name to sym ru_symname_a8
+    go to emit
+  end
+  call testFldeq 1 0 169                        # перевёрнутый восклица́тельный знак
+  if answer is 0
+    set name to sym ru_symname_a9
+    go to emit
+  end
+  call testFldeq 1 0 170                        # перевёрнутый вопроси́тельный знак
+  if answer is 0
+    set name to sym ru_symname_aa
+    go to emit
+  end
+  call testFldeq 1 0 171                        # открыва́ющая кавы́чка
+  if answer is 0
+    set name to sym ru_symname_a7
+    go to emit
+  end
+  call testFldeq 1 0 172                        # закрыва́ющая кавы́чка
+  if answer is 0
+    set name to sym ru_symname_a8
+    go to emit
+  end
+  call testFldeq 1 0 173                        # тире́
+  if answer is 0
+    set name to sym ru_symname_ad
+    go to emit
+  end
+  call testFldeq 1 0 174                        # тире́
+  if answer is 0
+    set name to sym ru_symname_ad
+    go to emit
+  end
+  call testFldeq 1 0 175                        # одна́ че́тверть
+  if answer is 0
+    set name to sym ru_symname_af
+    go to emit
+  end
+  call testFldeq 1 0 176                        # одна́ втора́я
+  if answer is 0
+    set name to sym ru_symname_b0
+    go to emit
+  end
+  call testFldeq 1 0 177                        # три че́тверти
+  if answer is 0
+    set name to sym ru_symname_b1
+    go to emit
+  end
+  call testFldeq 1 0 178                        # раздели́ть на
+  if answer is 0
+    set name to sym ru_symname_b2
+    go to emit
+  end
+  call testFldeq 1 0 179                        # умно́жить на
+  if answer is 0
+    set name to sym ru_symname_b3
+    go to emit
+  end
+  call testFldeq 1 0 180                        # плюс ми́нус
+  if answer is 0
+    set name to sym ru_symname_b4
+    go to emit
+  end
+  call testFldeq 1 0 181                        # градус
+  if answer is 0
+    set name to sym ru_symname_b5
+    go to emit
+  end
+  call testFldeq 1 0 182                        # то́чка
+  if answer is 0
+    set name to sym ru_symname_41
+    go to emit
+  end
+  call testFldeq 1 0 183                        # пе́рвая сте́пень
+  if answer is 0
+    set name to sym ru_symname_b7
+    go to emit
+  end
+  call testFldeq 1 0 184                        # в квадра́те
+  if answer is 0
+    set name to sym ru_symname_b8
+    go to emit
+  end
+  call testFldeq 1 0 185                        # в ку́бе
+  if answer is 0
+    set name to sym ru_symname_b9
+    go to emit
+  end
+  call testFldeq 1 0 193                        # точка списка
+  if answer is 0
+    set name to sym ru_symname_c1
+    go to emit
+  end
+  call testFldeq 1 0 194                        # торговая марка
+  if answer is 0
+    set name to sym ru_symname_c2
+    go to emit
+  end
+  call testFldeq 1 0 197                        # рубль
+  if answer is 0
+    set name to sym ru_symname_c5
+    go to emit
+  end
+  call testFldeq 1 0 198                        # номер
+  if answer is 0
+    set name to sym ru_symname_c6
+    go to emit
+  end
+  call testFldeq 1 0 199                        # параграф
+  if answer is 0
+    set name to sym ru_symname_c7
+    go to emit
+  end
+  call testFldeq 1 0 200                        # копира́йт
+  if answer is 0
+    set name to sym ru_symname_c8
+    go to emit
+  end
+  call testFldeq 1 0 192                       # U+2212
+  if answer is 0
+    set name to sym ru_minus
+    go to emit
+  end
+  call testFldeq 1 0 201                        # отрица́ние
+  if answer is 0
+    set name to sym ru_symname_c9
+    go to emit
+  end
+  call testFldeq 1 0 203                        # зарегистри́рованный знак
+  if answer is 0
+    set name to sym ru_symname_cb
+    go to emit
+  end
+  call testFldeq 1 0 205                        # ми́кро
+  if answer is 0
+    set name to sym ru_symname_cd
+    go to emit
+  end
+  call testFldeq 1 0 206                        # абза́ц
+  if answer is 0
+    set name to sym ru_symname_ce
+    go to emit
+  end
+  call testFldeq 1 0 210                        # проми́лле
+  if answer is 0
+    set name to sym ru_symname_d2
+    go to emit
+  end
+  give up
+place emit
+  set size to through name byte 0
+  increment name
+  call lpta_rpta_loadp arg 1 arg 2
+  call insert_2pt_s 1 size name 0
   if answer is 0
     match
   end

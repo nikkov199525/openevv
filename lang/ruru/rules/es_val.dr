@@ -8695,7 +8695,7 @@ label L2 was at_0x55
   store movw imm 300 ind reg r6 3082
   call ZZstarttest1 arity 1 depth 2
   push reg r6
-  call ru_trill_Fv arity 1 depth 3
+  call eng_alv_Fv arity 1 depth 3
   push reg r6
   store movw imm 35 ind reg r6 2906
   store movw imm 35 ind reg r6 2918

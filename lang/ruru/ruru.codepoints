@@ -5,15 +5,15 @@
 # Latin letters inside Russian text is read by English's rules, as English.
 # So Russian's letters take bytes no English word is written with, the ones
 # the alphabet has for the accented letters of other Western languages --
-# à to ÿ but ñ and ÷, with ß,  and  -- which it knows as
+# à to þ except ÷, with ß, 9c, 9e and 9a -- which it knows as
 # letters already. ruru.statements says which of them is a vowel now, and
 # generate_diaphones in rules/et_phone.dr asks for them before anything
 # else, so none reaches the rule of the Latin letter it was an accent on.
-# ь and ъ share a byte: neither says anything, and what each does to the
-# letters beside it is the same.
+# Both signs keep a glide before an iotated vowel. Only ь softens the
+# consonant before it, so ъ has a separate byte, 9e.
 #
 # The cost is that an accented Latin letter inside Russian text is read as
-# the Russian letter that took its byte. ñ, the n with a tilde, is left
+# the Russian letter that took its byte.
 #
 # A capital arrives as its own small letter. Nothing in the module lowers a
 # letter it was not written for, and nothing here wants to know a Russian
@@ -48,7 +48,7 @@
 0449 fc   # щ
 044b fd   # ы
 044c fe   # ь
-044a fe   # ъ
+044a 9e   # ъ
 044d f1   # э
 044e df   # ю
 044f 9c   # я
@@ -82,7 +82,7 @@
 0429 fc   # Щ, as its small letter
 042b fd   # Ы, as its small letter
 042c fe   # Ь, as its small letter
-042a fe   # Ъ, as its small letter
+042a 9e   # Ъ, as its small letter
 042d f1   # Э, as its small letter
 042e df   # Ю, as its small letter
 042f 9c   # Я, as its small letter
@@ -97,6 +97,20 @@
 # the bytes of two signs no Russian text writes, and named by ru_char_name.
 2116 a6   # №, the numero sign, as the broken bar
 20bd a4   # ₽, the rouble sign, as the currency sign
+
+# Preserve hyphenated words and keep the mathematical minus distinct.
+2010 2d   # hyphen
+2011 2d   # non-breaking hyphen
+2012 96   # figure dash, like an en dash
+2015 97   # horizontal bar, like an em dash
+2212 81   # minus sign
+2030 89   # per mille sign
+
+# Other opening and closing quotation marks.
+201e 93   # double low-9 quotation mark
+201f 93   # double high-reversed-9 quotation mark
+2039 ab   # single left-pointing angle quotation mark
+203a bb   # single right-pointing angle quotation mark
 
 # Unicode spaces used as digit-group separators share the nonbreaking byte.
 2009 a0   # thin space

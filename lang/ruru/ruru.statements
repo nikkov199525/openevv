@@ -64,6 +64,7 @@ statement inp
   variants 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
   variants 00 00 00 00 00 00 00 05 00 00 05 00 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05
   variants 00 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00
+  variants 00 00 00 01 01 02
   variants 00 00 00
   variants 00 00 00
   field name
@@ -279,6 +280,8 @@ statement inp
     value ¶
     value 
     value 
+    value 
+    value 
     end
   field letcase
     where 0 0 1
@@ -491,6 +494,11 @@ statement phone
     value undefined
     value h
     value glot
+    value soft
+    value trill
+    value shcha
+    value rounded
+    value central
     end
   field duration
     where 12 12 2

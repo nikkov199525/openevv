@@ -352,8 +352,10 @@ class Compiler:
     # -- blocks ----------------------------------------------------------
 
     def label(self, hint):
+        # A place in the source is a single token. Keep internal targets
+        # distinct even if a letter arm declares e.g. "place after10".
         self.n += 1
-        return "%s%d" % (hint, self.n)
+        return hint, self.n
 
     def start(self, label):
         self.cur = self.d.block(label)

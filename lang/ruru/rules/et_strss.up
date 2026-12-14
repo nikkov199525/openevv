@@ -54,6 +54,7 @@ rule ru_assign_stress takes 3 from et_strss.obj
   else
     go to english
   end
+  call ru_assimilate arg 1 arg 2
   call ZZget_parm_ptr2 addr left arg 1 addr right arg 2
   # How many syllables there are, by walking to the end of the word. The
   # scan starts outside the word, so this is one more than there are.
@@ -330,9 +331,6 @@ rule ru_reduce takes 4 from et_strss.obj
   local before
   local pretonic
   local put
-  local yl bytes 8
-  local ybefore
-  local soft
   call ZZfence_null
   call lpta_loadp arg 1
   call setscan_r 2
@@ -341,7 +339,7 @@ rule ru_reduce takes 4 from et_strss.obj
   end
   set seen to 0
   # What the phone before this one was: 0 nothing, 1 a vowel, 2 the glide,
-  # 3 ж, ш or ц, 4 ч, 5 any other consonant, 6 т.
+  # 3 ж, ш or ц, 4 ч or щ, 5 another consonant, 6 т, 7 soft consonant.
   set before to 0
   while 1
     call savescptr 1 addr pl
@@ -371,7 +369,6 @@ rule ru_reduce takes 4 from et_strss.obj
       set kind to 6
     end
     set put to 0
-    set soft to 0
     if kind is not 0
       increment seen
       if seen is not arg 3
@@ -394,7 +391,9 @@ rule ru_reduce takes 4 from et_strss.obj
           end
           if before is 2
             set put to sym ru_ph_I
-            set soft to 1
+          end
+          if before is 7
+            set put to sym ru_ph_I
           end
           if before is 4
             set put to sym ru_ph_I
@@ -408,7 +407,6 @@ rule ru_reduce takes 4 from et_strss.obj
         end
         if kind is 3
           set put to sym ru_ph_I
-          set soft to 1
           if before is 3
             set put to sym ru_ph_X
           end
@@ -429,9 +427,6 @@ rule ru_reduce takes 4 from et_strss.obj
     call testFldeq 2 0 26
     if answer is 0
       set togo to 2
-      # Where the glide begins and what stood before it, for the vowel after.
-      set ybefore to before
-      call savescptr 3 addr yl
     end
     call testFldeq 2 0 15
     if answer is 0
@@ -450,6 +445,14 @@ rule ru_reduce takes 4 from et_strss.obj
       if before is 6
         set togo to 3
       end
+    end
+    call testFldeq 2 10 3                       # soft consonant
+    if answer is 0
+      set togo to 7
+    end
+    call testFldeq 2 10 5                       # щ, сч, зч
+    if answer is 0
+      set togo to 4
     end
     call testFldeq 2 0 18
     if answer is 0
@@ -474,30 +477,19 @@ rule ru_reduce takes 4 from et_strss.obj
           end
         end
       end
-      # я at the end of a word keeps a vowel of its own: время, неделя.
+      # In final я the reduced vowel is schwa (время, семья).
+      # A glide in the spelling now belongs to the vowel and survives.
       if kind is 1
-        if before is 2
-          if final is 1
+        if final is 1
+          if before is 2
             set put to sym ru_ph_x
-            set soft to 0
+          end
+          if before is 7
+            set put to sym ru_ph_x
           end
         end
       end
-      # The glide that softened a consonant goes where the vowel after it has
-      # become I, which is soft enough by itself: тебя is тибя, not тйибя.
-      if before is not 2
-        set soft to 0
-      end
-      if ybefore is not 5
-        if ybefore is not 6
-          set soft to 0
-        end
-      end
-      if soft is 1
-        call lpta_rpta_loadp addr yl addr pr
-      else
-        call lpta_rpta_loadp addr pl addr pr
-      end
+      call lpta_rpta_loadp addr pl addr pr
       call insert_2pt_s 2 1 put 0
     end
     set before to togo
@@ -690,6 +682,10 @@ rule ru_is_russian takes 1 from et_strss.obj
   if answer is 0
     answer 0
   end
+  call testFldeq 1 0 209                    # ъ
+  if answer is 0
+    answer 0
+  end
   call testFldeq 1 0 160                    # ь
   if answer is 0
     answer 0
@@ -716,30 +712,6 @@ end
 rule ru_is_clitic takes 3 from et_strss.obj
   afresh
   call ZZfence_null
-  call lpta_loadp arg 2                 # дом in the earlier voice's phrase reading
-  call setscan_l 1
-  if answer is 0
-    call test_string_s 1 3 sym ru_dom_backwards
-    if answer is 0
-      call lpta_loadp arg 1
-      call test_ptr
-      if answer is 0
-        match
-      end
-    end
-  end
-  call lpta_loadp arg 2                 # день in connected speech
-  call setscan_l 1
-  if answer is 0
-    call test_string_s 1 4 sym ru_end_day
-    if answer is 0
-      call lpta_loadp arg 1
-      call test_ptr
-      if answer is 0
-        match
-      end
-    end
-  end
   call lpta_loadp arg 2                 # чем
   call setscan_l 1
   if answer is 0

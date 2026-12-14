@@ -5036,6 +5036,9 @@ label L29 was $X11$101270
   store movw reg r0w ind reg r1 0
 label L30 was $X28$101322
   push reg r6
+  call ru_lengthen_shcha arity 1 depth 1
+  popreg r1
+  push reg r6
   call succeed arity 1 depth 1
   popreg r1
   load movl imm 0 into r0

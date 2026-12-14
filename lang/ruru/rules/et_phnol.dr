@@ -9053,7 +9053,7 @@ label L5 was $X7$102053
   addk 716 reg r6 into r0
   push reg r0
   push reg r6
-  call word_final_flap arity 5 depth 6
+  call ru_word_final_flap arity 5 depth 6
   popn 6
 label L6 was $X5$102048
   push reg r6

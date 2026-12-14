@@ -1,25 +1,102 @@
-# The place Russian р is spoken at, which the English module this one is a
-# copy of has not got. English r is retroflex: its locus, eng_ret_Fv, brings
-# the third formant down to 1650 and 1600, and that low third formant is the
-# whole of what makes it sound American. Russian р is alveolar, like Spanish
-# r, and the numbers below are Spanish's own, read off span_trill_Fv in
-# lang/eses: f2 1250, f3 2300 into the sound and 2100 out of it, f4 2800 and
-# f5 3600. The first formant is ga_ph_r's to set and it sets it before it
-# asks for a place, so nothing here touches it.
-#
-# The first three lines are eng_ret_Fv's own and are kept so that whatever
-# that rule set from state+2802 the r still has: the locus is the only thing
-# that changes.
-rule ru_trill_Fv takes 1 from es_val.obj
-  call ZZfence_null
-  raw load movw statefld 2802 into r0w
-  raw alu addw imm 100 reg r0w
-  raw store movw reg r0w statefld 2894
-  set global half 3086 to 1250
-  set global half 3090 to 1250
-  set global half 3094 to 2300
-  set global half 3098 to 2100
-  set global half 3102 to 2800
-  set global half 3110 to 3600
-  match
+# The phone is still at point 106 when insert_acoustic_vals writes the
+# targets. Only Russian letter rules set these values of field 10
+# (after). English r and intervocalic t keep their
+# original loci even when a Latin word occurs inside Russian text.
+rule ru_adjust_locus takes 1 from us_insv.obj
+  bare
+  afresh
+  call ZZlpta_load_vvg__setscan_0106r__2
+  if answer is not 0
+    answer 0
+  end
+  # ы has a higher tongue position than the reduced English X.
+  call testFldeq 2 10 7                       # central
+  if answer is 0
+    set global half 3078 to 350
+    set global half 3082 to 350
+    set global half 3086 to 1350
+    set global half 3090 to 1500
+    answer 0
+  end
+  call testFldeq 2 10 5                       # щ
+  if answer is 0
+    set global half 3086 to 2100
+    set global half 3090 to 2150
+    set global half 3094 to 2700
+    set global half 3098 to 2750
+    answer 0
+  end
+  call testFldeq 2 10 3                       # soft
+  if answer is 0
+    # A lip closure still lowers F2 relative to the tongue-tip series.
+    call testFldeq 2 5 0                      # labial
+    if answer is 0
+      set global half 3086 to 1800
+      set global half 3090 to 1950
+    else
+      set global half 3086 to 2000
+      set global half 3090 to 2100
+    end
+    set global half 3094 to 2600
+    set global half 3098 to 2650
+    answer 0
+  end
+  call testFldeq 2 10 4                       # trill
+  if answer is 0
+    call testFldeq 2 0 5                      # F
+    if answer is not 0
+      call testFldeq 2 0 24                   # r
+      if answer is not 0
+        answer 0
+      end
+    end
+    # The Spanish trill's locus. Leave F1 to the source rule.
+    set global half 3086 to 1250
+    set global half 3090 to 1250
+    set global half 3094 to 2300
+    set global half 3098 to 2100
+    set global half 3102 to 2800
+    set global half 3110 to 3600
+  end
+  answer 0
+end
+
+# щ is one sustained fricative. A trailing English ch adds a stop.
+rule ru_lengthen_shcha takes 1 from es_cdur.obj
+  bare
+  afresh
+  local extra
+  call ZZlpta_load_vvg__setscan_0106r__2
+  if answer is 0
+    call testFldeq 2 10 5
+    if answer is 0
+      set extra to global half 2226
+      shift right 2 into extra
+      add extra to global half 2226
+    end
+  end
+  answer 0
+end
+
+# Start ga_ph_o with the Russian targets for written о and ё only.
+# Its context adjustments still run, including those next to a lateral.
+rule ru_o_targets takes 1 from es_gaval.obj
+  bare
+  afresh
+  call ZZlpta_load_vvg__setscan_0106r__2
+  if answer is 0
+    call testFldeq 2 10 6                     # rounded
+    if answer is 0
+      set global half 3078 to 500
+      set global half 3082 to 470
+      set global half 3086 to 950
+      set global half 3090 to 900
+      answer 0
+    end
+  end
+  set global half 3078 to 550
+  set global half 3082 to 400
+  set global half 3086 to 1100
+  set global half 3090 to 850
+  answer 0
 end

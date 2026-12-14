@@ -64,7 +64,11 @@ have no link of their own in the dispatcher and reach their rules through
 q's, so their blocks are compiled as arms of one rule standing where q's
 rule stood, with a test beside it for the dispatcher to ask. The shared
 letter may keep a block of its own, whose arms come after theirs: Russian's
-letters come through English's q, and qu is still k w. And
+letters come through English's q, and qu is still k w.
+`measure ru_measure_letter vowels a o u X E i' asks for a second rule
+that counts the shared letters' output without inserting it. It returns
+the phone count plus eight times the vowel count through its fifth
+argument, so a word can be sized before laying it down.
 `phone sz is L' lets an arm name a phone by a spelling of its own where the
 phone statement's name would mislead: Polish's hard sz took over Italian's
 L, and `sz says L' reads as something it is not.
@@ -342,6 +346,7 @@ class Header(object):
     def __init__(self):
         self.classes = {}       # name -> (letters, whether the end counts)
         self.through = None     # (letters, the letter whose link they use)
+        self.measure = None     # (counting rule, vowel phones)
         self.aliases = {}       # a spelling of ours -> the phone's own name
         self.obj = None
         self.pattern = None
@@ -408,6 +413,13 @@ def parse(path):
             continue
         if w[-3:-1] == ["come", "through"] and len(w) > 3 and cur is None:
             header.through = (w[:-3], w[-1])
+            continue
+        if w[0] == "measure" and cur is None:
+            if (not header.through or header.measure or len(w) < 4
+                    or w[2] != "vowels"):
+                raise Trouble("%s: use `measure <rule> vowels <phones>' once"
+                              " after `come through'" % where)
+            header.measure = (w[1], w[3:])
             continue
         if w[0] == "phone" and len(w) == 4 and w[2] == "is" and cur is None:
             header.aliases[w[1]] = w[3]
@@ -735,14 +747,14 @@ def rule_for(tag, letter, name, obj, arms, known, lcode, pcode,
     def render(arm):
         if not measure:
             return spell(arm, known, phones_of, phones_at, left, right, pfields)
-        # The Russian reader measures its legacy SPR window without laying
-        # phones on the spine. The low bits are the number of phone bytes,
-        # followed by the number of vowels and the kind of initial glide.
+        # Measure the SPR window without laying phones on the spine.
+        # The low three bits count phone bytes, the rest count vowels.
         phones = arm.phones or ()
-        vowels = sum(p in ("a", "o", "u", "X", "E", "i") for p in phones)
-        soft = 16 if tuple(phones) in (("y", "E"), ("y", "a")) else 0
+        if len(phones) > 7:
+            raise Trouble("too many phones in a measured arm: %s" % arm.letters)
+        vowels = sum(p in header.measure[1] for p in phones)
         return "  put %d into arg 5 at 0\n  go to done" % (
-            len(phones) + 8 * vowels + soft)
+            len(phones) + 8 * vowels)
     w("")
     # The fence is one statement type, and the wrapper IBM's own rule calls
     # is named for a string of that language's own. Ours is minted instead,
@@ -1456,11 +1468,15 @@ def compile_tag(tag):
                             letters_at, phones_at, fence_at,
                             takes(tag, stem, name), ranges[0], pfields,
                             lists, ranges[1], header, through=True))
-        if tag == "ruru":
+        if header.measure:
+            counter, vowels = header.measure
+            for phone in vowels:
+                if phone not in pcode:
+                    raise Trouble("%s has no vowel phone %s" % (tag, phone))
             out.append("")
-            russian_arms = [arm for block in mine for arm in block[3]]
+            measured = [arm for block in mine for arm in block[3]]
             out.append(rule_for(
-                tag, via, "ru_measure_letter", obj, russian_arms, known,
+                tag, via, counter, obj, measured, known,
                 lcode, pcode, letters_at, phones_at, fence_at, 6,
                 ranges[0], pfields, lists, ranges[1], header,
                 through=True, measure=True))

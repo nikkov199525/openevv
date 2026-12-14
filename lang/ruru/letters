@@ -17,10 +17,12 @@ a piece runs from 876 to 884
 gmute means b c d f j k m p q s t v x z
 
 # Russian's, which the second half of this file is: see there.
-voiceless means п т к ф с ш щ х ц ч and the end of the word
-voiced means б д г з ж unless voiceless follows
-iot means е ё ю я
+voiced means б д г з ж
+softening means ь и е ё ю я
+consonants means б в г д ж з й к л м н п р с т ф х ц ч ш щ
+nontrigger means в й л м н р а е ё и о у ы э ю я
 а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ́ come through q
+measure ru_measure_letter vowels a o u X E i
 
 letter b
   bt at end   says t     # debt
@@ -72,25 +74,13 @@ letter q
 # dispatcher, so they come through q's: their blocks are arms of the rule
 # standing where q's stood, and q's own arms, above, come after them.
 #
-# The phones are US English's, and Russian is said with the nearest of them.
-# ы is X, the vowel of roses. р is F, the flap, alone before a vowel and with
-# r after it anywhere else, where a flap has nothing to release into. ц is t
-# and s, ч is C, ж and ш are Z and S, щ is S and the glide before a vowel and
-# S and C elsewhere, and х is h before a vowel and Q elsewhere, the velar
-# fricative English declares and never says, with a k before it in front of
-# л, р, м, н and в.
+# The phone names are English's. The after field carries Russian
+# distinctions through the syllabifier to ru_adjust_locus in ru_val.up.
+# In particular, a soft sign marks its consonant without adding a syllable
+# or a separate y. Both signs preserve a following vowel's own glide.
 #
-# A consonant is soft before е, ё, ю and я, and English has no soft
-# consonants, so the softness is the glide y laid before the vowel, which is
-# how an English voice comes nearest. ж, ш and ц are hard whatever follows,
-# and ч, щ and й soft already, so no glide follows those. After a vowel, at
-# the start of a word and after ь or ъ the glide is the letter's own: ель,
-# моё, вьюга, съел.
-#
-# A voiced consonant is voiceless before a voiceless one and at the end of a
-# word, and a voiceless one voiced before a voiced one: хлеб is хлеп, сделать
-# зделать. в loses its voice and gives none, so it is not in `voiced'.
-# A word's last consonant does not take the voice of the next word's first.
+# The spelling gives paired consonants their underlying voice. Once
+# all letters are down ru_assimilate reads the cluster from the right.
 #
 # The vowels here are the stressed ones. Where the stress falls, and what an
 # unstressed vowel becomes, is rules/et_strss.up's to say once these have
@@ -105,49 +95,38 @@ letter а
   а    says a
 
 letter о
-  о    says o
+  о    says o marked after rounded
 
 letter у
   у    says u
 
 letter ы
-  ы    says X
+  ы    says X marked after central
 
 letter э
   э    says E
 
 letter и
-  и after ж  says X        # жить
-  и after ш  says X        # шило
-  и after ц  says X        # цирк
+  и after ж  says X marked after central        # жить
+  и after ш  says X marked after central        # шило
+  и after ц  says X marked after central        # цирк
   и after ь  says y i      # соловьи
   и    says i
 
 letter е
-  е after ж  says E
-  е after ш  says E
-  е after ц  says E
-  е after ч  says E
-  е after щ  says E
-  е    says y E            # нет, ель, поет, семье, съел
+  е after consonants  says E
+  е    says y E            # ель, поет, семье, съел
 
 letter ё
-  ё after ж  says o
-  ё after ш  says o
-  ё after ч  says o
-  ё after щ  says o
-  ё    says y o            # ёж, моё, бельё, нёс
+  ё after consonants  says o marked after rounded
+  ё    says y o marked after rounded            # ёж, моё, бельё
 
 letter ю
-  ю after ж  says u
-  ю after ш  says u
-  ю after ч  says u
-  ю after щ  says u
+  ю after consonants  says u
   ю    says y u
 
 letter я
-  я after ч  says a
-  я after щ  says a
+  я after consonants  says a
   я    says y a
 
 letter й
@@ -167,105 +146,116 @@ letter ́
 # ---- consonants
 
 letter б
-  б before voiceless   says p      # хлеб, обхват
+  б before softening   says b marked after soft
   б    says b
 
 letter п
-  п before voiced      says b
+  п before softening   says p marked after soft
   п    says p
 
 letter в
+  в before softening   says v marked after soft
   вств                 says s t v  # чувство, здравствуйте
-  в before voiceless   says f      # вторник, кровь
   в    says v
 
 letter ф
-  ф before voiced      says v
+  ф before softening   says f marked after soft
   ф    says f
 
 letter м
+  м before softening   says m marked after soft
   м    says m
 
 letter г
+  г before softening   says g marked after soft
+  # The -ого of these adverbs keeps its г.
+  г after онм before о́ at end     says g
+  г after онм before о at end      says g      # много, немного
+  г after ор́од before о at end    says g      # дорого, недорого
+  г after ород before о at end     says g
+  г after ортс before о at end     says g      # строго
+  г after оти before о at end      says g      # итого
+  г after оти before о́ at end     says g
+  г after ́онм before о at end     says g
+  г after ́ортс before о at end    says g
+  # The left context is written nearest first, including the acute.
   г after о before о at end  says v      # нового
+  г after о before о́ at end says v       # одного́
+  г after ́о before о at end says v       # большо́го
   г after е before о́ at end says v       # ничего́
-  г after е́ before о at end says v       # explicit stress before г
+  г after ́е before о at end says v       # explicit stress before г
   г after е before о at end  says v      # его, моего
-  г after е before од  says v            # сегодня
+  г after ес before о́д says v
+  г after ес before од says v            # сегодня
   гк                   says Q k    # лёгкий, мягкий, легко
-  г before voiceless   says k      # друг, ногти
   г    says g
 
 letter к
-  к before voiced      says g      # вокзал
+  к before softening   says k marked after soft
   к    says k
 
 letter х
-  х before vowel       says h      # хорошо
-  х before л           says k Q    # хлеб
-  х before р           says k Q
-  х before м           says k Q
-  х before н           says k Q
-  х before в           says k Q
-  х    says Q                      # них, вход
+  х before softening   says Q marked after soft
+  х                    says Q
 
 letter д
+  д before softening   says d marked after soft
   дц                   says t s    # двадцать
-  д before voiceless   says t      # сад, лодка
   д    says d
 
 letter т
   ться at end          says t s a  # учиться
   тся at end           says t s a  # учится
-  т before voiced      says d      # отдать
+  т before softening   says t marked after soft
   т    says t
 
 letter з
-  зч                   says S C    # извозчик
+  з before softening   says z marked after soft
+  зж                   says Z       # изжить
+  зш                   says S       # низший
+  зч                   says S marked after shcha  # извозчик
   здн                  says z n    # поздно, праздник
-  з before voiceless   says s      # раз, сказка
   з    says z
 
 letter с
+  с before softening   says s marked after soft
   стьс after е before от says s      # шестьсот
-  сч before vowel      says S y    # счастье
-  сч                   says S C    # исчислить
+  сж                   says Z       # сжать
+  сш                   says S       # сшить
+  сч                   says S marked after shcha  # счастье, исчислить
   стн                  says s n    # честный, известно
-  с before voiced      says z      # сделать
   с    says s
 
 letter н
+  н before softening   says n marked after soft
   н    says n
 
 letter л
+  л before softening   says l marked after soft
   лнц                  says n t s  # солнце
   л    says l
 
 letter р
-  рдц                  says F r t s  # сердце
-  р before vowel       says F      # река
-  р before ь+vowel     says F      # рьяно
-  р    says F r                    # март, царь
+  рдц                  says F r t s marked after trill  # сердце
+  р before ь+vowel     says F marked after soft  # рьяно
+  р before ь           says F r marked after soft
+  р before softening   says F marked after soft  # река
+  р before vowel       says F marked after trill
+  р    says F r marked after trill  # март
 
 letter ж
-  ж before voiceless   says S      # нож, ложка
   ж    says Z
 
 letter ш
-  ш before voiced      says Z
   ш    says S
 
 letter ч
   чт before о at start  says S t   # что, чтобы
-  чт before о at end    says S t   # ничто
-  ч before voiced      says J
+  чт after ин before о  says S t   # ничто
   ч    says C
 
 letter щ
-  щ before и           says S
-  щ before е           says S
-  щ before vowel       says S y    # щука
-  щ    says S C                    # борщ, вещь
+  щ                    says S marked after shcha
 
 letter ц
   ц    says t s
