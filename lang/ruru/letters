@@ -239,16 +239,19 @@ letter н
 letter л
   л before softening   says l marked after soft
   лнц                  says n t s  # солнце
-  л    says l
+  л    says l marked after lateral
 
 letter р
   рдц                  says F r t s marked after trill  # сердце
   р before ь+vowel     says F marked after soft  # рьяно
   р before ь           says F r marked after soft
-  # A flap alone masks the release of the preceding stop in три, привет.
+  # Start the tap with a short voiced interval after silence or a
+  # consonant. After vowels the flap has that interval on its left.
+  р before softening at start says r marked after soft
+  р before vowel at start says r marked after trill
   р after consonants before softening says r marked after soft
   р after consonants before vowel says r marked after trill
-  р before softening   says F marked after soft  # река
+  р before softening   says F marked after soft  # берег
   р before vowel       says F marked after trill
   р    says F r marked after trill  # март
 

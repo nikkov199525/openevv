@@ -1,7 +1,7 @@
 # The phone is still at point 106 when insert_acoustic_vals writes the
 # targets. Only Russian letter rules set these values of field 10
-# (after). English r and intervocalic t keep their
-# original loci even when a Latin word occurs inside Russian text.
+# (after). English r, l and intervocalic t keep their original
+# loci even when a Latin word occurs inside Russian text.
 rule ru_adjust_locus takes 1 from us_insv.obj
   bare
   afresh
@@ -27,12 +27,15 @@ rule ru_adjust_locus takes 1 from us_insv.obj
   if answer is 0
     set global half 3086 to 2100
     set global half 3090 to 2150
-    set global half 3094 to 2710
-    set global half 3098 to 2760
-    set global half 3102 to 3510
-    set global half 3106 to 3510
-    set global half 2938 to 68                # A3F
-    set global half 2942 to 56                # A4F
+    set global half 3094 to 2680
+    set global half 3098 to 2870
+    set global half 3102 to 3210
+    set global half 3106 to 3340
+    set global half 2934 to 54
+    set global half 2938 to 66                # A3F
+    set global half 2942 to 59                # A4F
+    set global half 2946 to 44
+    call ru_hiss
     answer 0
   end
   call testFldeq 2 10 8                       # ш or ж
@@ -41,16 +44,19 @@ rule ru_adjust_locus takes 1 from us_insv.obj
     if answer is 0
       set global half 3086 to 1500
       set global half 3090 to 1550
-      set global half 3094 to 2330
-      set global half 3098 to 2380
-      set global half 3102 to 3340
-      set global half 3106 to 3340
-      set global half 2938 to 68
-      set global half 2942 to 50
-      call testFldeq 2 0 16                   # ш, including devoiced ж
+      set global half 3094 to 2220
+      set global half 3098 to 2350
+      set global half 3102 to 2780
+      set global half 3106 to 2940
+      set global half 2938 to 65
+      set global half 2942 to 58
+      set global half 2946 to 41
+      set global half 2934 to 56
+      call testFldeq 2 0 15                   # ж
       if answer is 0
-        add 2 to global half 2914              # AF
+        add 3 to global half 2906
       end
+      call ru_hiss
     end
     answer 0
   end
@@ -77,19 +83,20 @@ rule ru_adjust_locus takes 1 from us_insv.obj
     call testFldeq 2 0 25                     # ль
     if answer is 0
       set global half 3078 to 310
-      set global half 3082 to 295
-      set global half 3086 to 1550
-      set global half 3090 to 1720
+      set global half 3082 to 275
+      set global half 3086 to 1760
+      set global half 3090 to 1870
       set global half 3094 to 2450
       set global half 3098 to 2550
       answer 0
     end
-    call testFldeq 2 0 24                     # рь after another consonant
+    call testFldeq 2 0 24                     # рь
     if answer is 0
-      set global half 3086 to 1480
-      set global half 3090 to 1820
-      set global half 3094 to 2050
-      set global half 3098 to 2310
+      set global half 3086 to 1710
+      set global half 3090 to 1890
+      set global half 3094 to 2450
+      set global half 3098 to 2550
+      call ru_tap
       answer 0
     end
     # A lip closure still lowers F2 relative to the tongue-tip series.
@@ -105,23 +112,168 @@ rule ru_adjust_locus takes 1 from us_insv.obj
     set global half 3098 to 2650
     answer 0
   end
+  call testFldeq 2 10 10                      # л
+  if answer is 0
+    set global half 3078 to 350
+    set global half 3082 to 325
+    set global half 3086 to 1020
+    set global half 3090 to 1040
+    set global half 3094 to 2550
+    set global half 3098 to 2550
+    answer 0
+  end
   call testFldeq 2 10 4                       # trill
   if answer is 0
     call testFldeq 2 0 5                      # F
     if answer is not 0
-      call testFldeq 2 0 24                   # r
+      call testFldeq 2 0 24                   # r, excluding т and с in сердце
       if answer is not 0
         answer 0
       end
     end
-    # The Spanish trill's locus. Leave F1 to the source rule.
-    set global half 3086 to 1250
-    set global half 3090 to 1250
-    set global half 3094 to 2300
-    set global half 3098 to 2100
-    set global half 3102 to 2800
-    set global half 3110 to 3600
+    set global half 3086 to 1400
+    set global half 3090 to 1470
+    set global half 3094 to 2450
+    set global half 3098 to 2490
+    set global half 3102 to 3500
+    call testFldeq 2 0 24
+    if answer is 0
+      call ru_tap
+    end
   end
+  answer 0
+end
+
+# Let the noise rise and fall over a sustained fricative. When the source
+# rule already wrote the frication streams (3034), do not write them twice.
+rule ru_hiss takes 1 from us_insv.obj
+  bare
+  afresh
+  if global half 3034 is 0
+    add 4 to global half 2914                 # AF
+    if global half 2226 is at least 75
+      call modulate_noise
+    end
+  end
+  answer 0
+end
+
+# The flap F already supplies the closure after a vowel. The r in
+# final F r needs only a short release. Keep the unmarked English rule.
+rule ru_r_dur takes 1 from es_cdur.obj
+  afresh
+  call ZZfence_null
+  call ZZlpta_load_vvg__setscan_0106r__2
+  if answer is not 0
+    go to english
+  end
+  call testFldeq 2 10 4                       # trill
+  if answer is 0
+    set global half 2226 to 60
+  else
+    call testFldeq 2 10 3                     # soft
+    if answer is not 0
+      go to english
+    end
+    set global half 2226 to 45
+  end
+  call ZZlpta_load_vvg__setscan_0106l__2
+  if answer is 0
+    call testFldeq 2 0 5
+    if answer is 0
+      set global half 2226 to 25
+    end
+  end
+  match
+place english
+  call eng_ph_r_dur
+  if answer is 0
+    match
+  end
+  give up
+end
+
+# A steady resonant interval sounds like an approximant even with a
+# higher F3. Give the preceding stop time to release, then narrow the
+# voicing stream for each tongue contact. Work in the phone's own ms,
+# before the voice rate is applied. The endpoints passed to doAV are
+# inclusive. Leave point voicing and very short spans to do_son_amps.
+rule ru_tap takes 1 from us_insv.obj
+  bare
+  afresh
+  variable first word 1268
+  variable last word 1276
+  variable left word 844
+  variable right word 852
+  local width
+  local count
+  local period
+  local cursor
+  local start bytes 8
+  local stop bytes 8
+  local level bytes 8
+  set global half 3078 to 425
+  set global half 3082 to 320
+  set global half 3102 to 3500
+  set global half 3110 to 3950
+  set global half 2906 to 49
+  set global half 2910 to 18
+  call ZZlpta_load_vvg__setscan_0106l__2
+  if answer is 0
+    call testFldeq 2 0 5
+    if answer is 0
+      answer 0
+    end
+  end
+  set period to global word 1280
+  subtract global word 1272 from period
+  if period is less than 20
+    answer 0
+  end
+  if global word 1320 is not 0
+    answer 0
+  end
+  set count to 1
+  if period is at least 55
+    shift right 1 into period
+    set count to 2
+  end
+  set width to period
+  shift right 2 into width
+  add 3 to width
+  set cursor to period
+  shift right 1 into cursor
+  set cell start kind to -3                  # LONG time
+  set cell start field to 0
+  set cell stop kind to -3
+  set cell stop field to 0
+  set cell level kind to -4                  # INT amplitude
+  add global word 1272 to cursor
+  subtract 4 from cursor
+  set cell start value to cursor
+  set cell level field to 50
+  call doAV addr level addr first addr start addr left addr left
+  while count
+    increment cursor
+    set cell start value to cursor
+    add width to cursor
+    set cell stop value to cursor
+    set cell level field to 28
+    call doAV addr level addr start addr stop addr left addr right
+    increment cursor
+    set cell start value to cursor
+    decrement count
+    set cell level field to 49
+    if count
+      add period to cursor
+      subtract width from cursor
+      subtract 2 from cursor
+      set cell stop value to cursor
+      call doAV addr level addr start addr stop addr left addr right
+    end
+  end
+  call doAV addr level addr start addr last addr right addr right
+  set global half 3026 to 1                   # AV already written
   answer 0
 end
 
@@ -223,27 +375,29 @@ rule ru_vowel_edges takes 1 from us_insv.obj
     call testFldeq 2 10 3
     if answer is 0
       call testFldeq 2 0 25                   # before ль
-      if answer is 0
-        if vowel is 1
-          set global half 3090 to 1530
-        end
-        if vowel is 2
-          set global half 3090 to 1180
-        end
-        if vowel is 3
-          set global half 3090 to 1250
-        end
-        if vowel is 4
-          set global half 3090 to 1860
-        end
+    else
+      call testFldeq 2 10 5                   # before щ
+    end
+    if answer is 0
+      if vowel is 1
+        set global half 3090 to 1530
+      end
+      if vowel is 2
+        set global half 3090 to 1180
+      end
+      if vowel is 3
+        set global half 3090 to 1250
+      end
+      if vowel is 4
+        set global half 3090 to 1860
       end
     end
   end
   answer 0
 end
 
-# щ is one sustained fricative. A trailing English ch adds a stop.
-rule ru_lengthen_shcha takes 1 from es_cdur.obj
+# Keep щ longer than ш, but shorten the long hiss at a syllable edge.
+rule ru_sibilant_duration takes 1 from es_cdur.obj
   bare
   afresh
   local extra
@@ -254,6 +408,16 @@ rule ru_lengthen_shcha takes 1 from es_cdur.obj
       set extra to global half 2226
       shift right 2 into extra
       add extra to global half 2226
+    else
+      call testFldeq 2 10 8
+      if answer is not 0
+        answer 0
+      end
+    end
+    if global half 2226 is more than 95
+      set extra to global half 2226
+      shift right 3 into extra
+      subtract extra from global half 2226
     end
   end
   answer 0

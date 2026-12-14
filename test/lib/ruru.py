@@ -119,6 +119,11 @@ def check(dll):
         "сегодня": ".0sI.1vod.0nx", "много": ".1mno.0gx",
         "строго": ".1stro.0gx", "нового": ".1no.0vx.0vx",
         "привет": ".0prI.1vEt", "дефис": ".0dI.1fis",
+        "пробел": ".0prH.1bEl", "круглая": ".1kru.0glx.0yx",
+        "река": ".0rI.1ka", "горка": ".1goFr.0kx", "дверь": ".1dvEFr",
+        "чаща": ".1Ca.0Sx", "чаще": ".1Ca.0SI",
+        "дача": ".1da.0Cx", "дачи": ".1da.0CI",
+        "роща": ".1ro.0Sx", "рощи": ".1ro.0SI",
         "мягкий": ".1maQ.0kIy", "мягче": ".1maQ.0CI",
         "лёгкие": ".1loQ.0kI.0yI", "легче": ".1lEQ.0CI",
         "мужчина": ".0mU.1Si.0nx", "шишка": ".1SXS.0kx",
@@ -164,7 +169,8 @@ def check(dll):
             raise SystemExit("%s / %s: expected different sound at equal length"
                              % (hard, soft))
     for text in ("city", "Hello world", "Windows", "open", "red", "Click here",
-                 "get it", "fish", "ship", "free", "tree", "press enter"):
+                 "get it", "fish", "ship", "free", "tree", "press enter",
+                 "left", "right", "round", "read more", "clear", "pleasure"):
         if samples(dll, RU, text) != samples(dll, EN, text):
             raise SystemExit("US English samples changed in Russian: " + text)
     print("ruru: digits, symbols, phones, language change, hard/soft pairs and English PCM passed")

@@ -477,11 +477,15 @@ rule ru_reduce takes 4 from et_strss.obj
           end
         end
       end
-      # In final я the reduced vowel is schwa (время, семья).
+      # Keep final я and final а after ч or щ distinct from е and и
+      # (время, семья, чаща / чаще, дача / дачи).
       # A glide in the spelling now belongs to the vowel and survives.
       if kind is 1
         if final is 1
           if before is 2
+            set put to sym ru_ph_x
+          end
+          if before is 4
             set put to sym ru_ph_x
           end
           if before is 7

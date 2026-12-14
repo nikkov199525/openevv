@@ -5036,7 +5036,7 @@ label L29 was $X11$101270
   store movw reg r0w ind reg r1 0
 label L30 was $X28$101322
   push reg r6
-  call ru_lengthen_shcha arity 1 depth 1
+  call ru_sibilant_duration arity 1 depth 1
   popreg r1
   push reg r6
   call succeed arity 1 depth 1
@@ -8509,7 +8509,7 @@ label L30 was $X48$99652
   push reg r6
   call ZZstarttest50 arity 1 depth 1
   push reg r6
-  call eng_ph_r_dur arity 1 depth 2
+  call ru_r_dur arity 1 depth 2
   jump to L4
 label L31 was at_0x5a7
   push imm 94

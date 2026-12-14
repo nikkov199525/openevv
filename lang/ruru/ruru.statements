@@ -501,6 +501,7 @@ statement phone
     value central
     value postalveolar
     value labiodental
+    value lateral
     end
   field duration
     where 12 12 2
