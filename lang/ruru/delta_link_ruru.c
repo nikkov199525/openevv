@@ -298,167 +298,169 @@ static const char s279[] = "trill";
 static const char s280[] = "shcha";
 static const char s281[] = "rounded";
 static const char s282[] = "central";
-static const char s283[] = "duration";
-static const char s284[] = "phone";
-static const char s285[] = "pre";
-static const char s286[] = "root";
-static const char s287[] = "suf";
-static const char s288[] = "type";
-static const char s289[] = "undef";
-static const char s290[] = "clitic";
-static const char s291[] = "ed";
-static const char s292[] = "ing";
-static const char s293[] = "final";
-static const char s294[] = "phonesAssigned";
-static const char s295[] = "no";
-static const char s296[] = "dict";
-static const char s297[] = "spr";
-static const char s298[] = "worddict";
-static const char s299[] = "rootdict";
-static const char s300[] = "userdict";
-static const char s301[] = "morph";
-static const char s302[] = "category";
-static const char s303[] = "adj";
-static const char s304[] = "adv";
-static const char s305[] = "aux";
-static const char s306[] = "comp";
-static const char s307[] = "conj";
-static const char s308[] = "dem";
-static const char s309[] = "det";
-static const char s310[] = "interj";
-static const char s311[] = "not";
-static const char s312[] = "noun";
-static const char s313[] = "other";
-static const char s314[] = "postpos";
-static const char s315[] = "prep";
-static const char s316[] = "pro";
-static const char s317[] = "pro2";
-static const char s318[] = "quant";
-static const char s319[] = "there";
-static const char s320[] = "verb";
-static const char s321[] = "wh";
-static const char s322[] = "disambigDict";
-static const char s323[] = "adj_adv";
-static const char s324[] = "noun_verb";
-static const char s325[] = "noun_adj";
-static const char s326[] = "verb_adj";
-static const char s327[] = "subcat";
-static const char s328[] = "non";
-static const char s329[] = "any";
-static const char s330[] = "as";
-static const char s331[] = "be";
-static const char s332[] = "coord";
-static const char s333[] = "def";
-static const char s334[] = "does";
-static const char s335[] = "hav";
-static const char s336[] = "foreign";
-static const char s337[] = "get";
-static const char s338[] = "indef";
-static const char s339[] = "inf";
-static const char s340[] = "lik";
-static const char s341[] = "ly";
-static const char s342[] = "of";
-static const char s343[] = "modal";
-static const char s344[] = "neg";
-static const char s345[] = "nomposs";
-static const char s346[] = "num";
-static const char s347[] = "obj";
-static const char s348[] = "one";
-static const char s349[] = "only";
-static const char s350[] = "ord";
-static const char s351[] = "poss";
-static const char s352[] = "proper";
-static const char s353[] = "quantif";
-static const char s354[] = "refl";
-static const char s355[] = "so";
-static const char s356[] = "some";
-static const char s357[] = "subj";
-static const char s358[] = "subord";
-static const char s359[] = "such";
-static const char s360[] = "than";
-static const char s361[] = "that";
-static const char s362[] = "tim";
-static const char s363[] = "too";
-static const char s364[] = "very";
-static const char s365[] = "hav_modal";
-static const char s366[] = "be_poss";
-static const char s367[] = "be_poss_nom";
-static const char s368[] = "obj_poss";
-static const char s369[] = "poss_nom";
-static const char s370[] = "subj_obj";
-static const char s371[] = "letname";
-static const char s372[] = "contrac";
-static const char s373[] = "contr";
-static const char s374[] = "auxil";
-static const char s375[] = "negat";
-static const char s376[] = "test";
-static const char s377[] = "origin";
-static const char s378[] = "undfn";
-static const char s379[] = "spnsh";
-static const char s380[] = "frnch";
-static const char s381[] = "grk";
-static const char s382[] = "latin";
-static const char s383[] = "number";
-static const char s384[] = "nonapp";
-static const char s385[] = "sg";
-static const char s386[] = "pl";
-static const char s387[] = "ambig";
-static const char s388[] = "plural";
-static const char s389[] = "sing";
-static const char s390[] = "es";
-static const char s391[] = "stress_level";
-static const char s392[] = "acc_valu";
-static const char s393[] = "lsh";
-static const char s394[] = "lhs";
-static const char s395[] = "hsl";
-static const char s396[] = "hls";
-static const char s397[] = "d_step";
-static const char s398[] = "~down";
-static const char s399[] = "down";
-static const char s400[] = "annot";
-static const char s401[] = "none";
-static const char s402[] = "str";
-static const char s403[] = "acc";
-static const char s404[] = "str_acc";
-static const char s405[] = "brk_priority";
-static const char s406[] = "word";
-static const char s407[] = "??";
-static const char s408[] = "!!";
-static const char s409[] = "alt?";
-static const char s410[] = "wh?";
-static const char s411[] = "nuc_tone";
-static const char s412[] = "LSH";
-static const char s413[] = "LHS";
-static const char s414[] = "HSL";
-static const char s415[] = "HLS";
-static const char s416[] = "smH";
-static const char s417[] = "noneZero";
-static const char s418[] = "phr_tone";
-static const char s419[] = "bound_tone";
-static const char s420[] = "lb";
-static const char s421[] = "hb";
-static const char s422[] = "bk_index";
-static const char s423[] = "wind_size";
-static const char s424[] = "inton_phr";
-static const char s425[] = "gain_fac";
-static const char s426[] = "stretch_fac";
-static const char s427[] = "sr";
-static const char s428[] = "vocal_tract";
-static const char s429[] = "hed_size";
-static const char s430[] = "breathi";
-static const char s431[] = "diplo";
-static const char s432[] = "PSgain";
-static const char s433[] = "Rangeval";
-static const char s434[] = "Midline";
-static const char s435[] = "%ld";
-static const char s436[] = "BDeclnLevel";
-static const char s437[] = "BDeclnScale";
-static const char s438[] = "ADeclnLevel";
-static const char s439[] = "ADeclnScale";
-static const char s440[] = "klatt";
-static const char s441[] = "syllable";
-static const char s442[] = "F0";
-static const char s443[] = "Ms";
+static const char s283[] = "postalveolar";
+static const char s284[] = "labiodental";
+static const char s285[] = "duration";
+static const char s286[] = "phone";
+static const char s287[] = "pre";
+static const char s288[] = "root";
+static const char s289[] = "suf";
+static const char s290[] = "type";
+static const char s291[] = "undef";
+static const char s292[] = "clitic";
+static const char s293[] = "ed";
+static const char s294[] = "ing";
+static const char s295[] = "final";
+static const char s296[] = "phonesAssigned";
+static const char s297[] = "no";
+static const char s298[] = "dict";
+static const char s299[] = "spr";
+static const char s300[] = "worddict";
+static const char s301[] = "rootdict";
+static const char s302[] = "userdict";
+static const char s303[] = "morph";
+static const char s304[] = "category";
+static const char s305[] = "adj";
+static const char s306[] = "adv";
+static const char s307[] = "aux";
+static const char s308[] = "comp";
+static const char s309[] = "conj";
+static const char s310[] = "dem";
+static const char s311[] = "det";
+static const char s312[] = "interj";
+static const char s313[] = "not";
+static const char s314[] = "noun";
+static const char s315[] = "other";
+static const char s316[] = "postpos";
+static const char s317[] = "prep";
+static const char s318[] = "pro";
+static const char s319[] = "pro2";
+static const char s320[] = "quant";
+static const char s321[] = "there";
+static const char s322[] = "verb";
+static const char s323[] = "wh";
+static const char s324[] = "disambigDict";
+static const char s325[] = "adj_adv";
+static const char s326[] = "noun_verb";
+static const char s327[] = "noun_adj";
+static const char s328[] = "verb_adj";
+static const char s329[] = "subcat";
+static const char s330[] = "non";
+static const char s331[] = "any";
+static const char s332[] = "as";
+static const char s333[] = "be";
+static const char s334[] = "coord";
+static const char s335[] = "def";
+static const char s336[] = "does";
+static const char s337[] = "hav";
+static const char s338[] = "foreign";
+static const char s339[] = "get";
+static const char s340[] = "indef";
+static const char s341[] = "inf";
+static const char s342[] = "lik";
+static const char s343[] = "ly";
+static const char s344[] = "of";
+static const char s345[] = "modal";
+static const char s346[] = "neg";
+static const char s347[] = "nomposs";
+static const char s348[] = "num";
+static const char s349[] = "obj";
+static const char s350[] = "one";
+static const char s351[] = "only";
+static const char s352[] = "ord";
+static const char s353[] = "poss";
+static const char s354[] = "proper";
+static const char s355[] = "quantif";
+static const char s356[] = "refl";
+static const char s357[] = "so";
+static const char s358[] = "some";
+static const char s359[] = "subj";
+static const char s360[] = "subord";
+static const char s361[] = "such";
+static const char s362[] = "than";
+static const char s363[] = "that";
+static const char s364[] = "tim";
+static const char s365[] = "too";
+static const char s366[] = "very";
+static const char s367[] = "hav_modal";
+static const char s368[] = "be_poss";
+static const char s369[] = "be_poss_nom";
+static const char s370[] = "obj_poss";
+static const char s371[] = "poss_nom";
+static const char s372[] = "subj_obj";
+static const char s373[] = "letname";
+static const char s374[] = "contrac";
+static const char s375[] = "contr";
+static const char s376[] = "auxil";
+static const char s377[] = "negat";
+static const char s378[] = "test";
+static const char s379[] = "origin";
+static const char s380[] = "undfn";
+static const char s381[] = "spnsh";
+static const char s382[] = "frnch";
+static const char s383[] = "grk";
+static const char s384[] = "latin";
+static const char s385[] = "number";
+static const char s386[] = "nonapp";
+static const char s387[] = "sg";
+static const char s388[] = "pl";
+static const char s389[] = "ambig";
+static const char s390[] = "plural";
+static const char s391[] = "sing";
+static const char s392[] = "es";
+static const char s393[] = "stress_level";
+static const char s394[] = "acc_valu";
+static const char s395[] = "lsh";
+static const char s396[] = "lhs";
+static const char s397[] = "hsl";
+static const char s398[] = "hls";
+static const char s399[] = "d_step";
+static const char s400[] = "~down";
+static const char s401[] = "down";
+static const char s402[] = "annot";
+static const char s403[] = "none";
+static const char s404[] = "str";
+static const char s405[] = "acc";
+static const char s406[] = "str_acc";
+static const char s407[] = "brk_priority";
+static const char s408[] = "word";
+static const char s409[] = "??";
+static const char s410[] = "!!";
+static const char s411[] = "alt?";
+static const char s412[] = "wh?";
+static const char s413[] = "nuc_tone";
+static const char s414[] = "LSH";
+static const char s415[] = "LHS";
+static const char s416[] = "HSL";
+static const char s417[] = "HLS";
+static const char s418[] = "smH";
+static const char s419[] = "noneZero";
+static const char s420[] = "phr_tone";
+static const char s421[] = "bound_tone";
+static const char s422[] = "lb";
+static const char s423[] = "hb";
+static const char s424[] = "bk_index";
+static const char s425[] = "wind_size";
+static const char s426[] = "inton_phr";
+static const char s427[] = "gain_fac";
+static const char s428[] = "stretch_fac";
+static const char s429[] = "sr";
+static const char s430[] = "vocal_tract";
+static const char s431[] = "hed_size";
+static const char s432[] = "breathi";
+static const char s433[] = "diplo";
+static const char s434[] = "PSgain";
+static const char s435[] = "Rangeval";
+static const char s436[] = "Midline";
+static const char s437[] = "%ld";
+static const char s438[] = "BDeclnLevel";
+static const char s439[] = "BDeclnScale";
+static const char s440[] = "ADeclnLevel";
+static const char s441[] = "ADeclnScale";
+static const char s442[] = "klatt";
+static const char s443[] = "syllable";
+static const char s444[] = "F0";
+static const char s445[] = "Ms";
 
 /* One reader per field: where it sits in the record. */
 static void *g_vfg0000(void *p) { return (char *)p + 0; }
@@ -674,7 +676,7 @@ static const char *const v2_5[] = { s256, s257, s258, s259, s260, s261, s262, s2
 static const char *const v2_6[] = { s265, s266, s267, s214 };
 static const char *const v2_8[] = { s214, s270, s271 };
 static const char *const v2_9[] = { s214, s273, s274, s275 };
-static const char *const v2_10[] = { s214, s19, s277, s278, s279, s280, s281, s282 };
+static const char *const v2_10[] = { s214, s19, s277, s278, s279, s280, s281, s282, s283, s284 };
 static const delta_fielddesc f2[] = {
     { s0, s1, v2_0, 0, 53, -1, 1, { 0, 0, 0 } },
     { s237, s1, v2_1, 0, 4, -1, 0, { 0, 0, 0 } },
@@ -686,8 +688,8 @@ static const delta_fielddesc f2[] = {
     { s268, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
     { s269, s1, v2_8, 0, 3, -1, 0, { 0, 0, 0 } },
     { s272, s1, v2_9, 0, 4, -1, 0, { 0, 0, 0 } },
-    { s276, s1, v2_10, 0, 8, -1, 0, { 0, 0, 0 } },
-    { s283, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s276, s1, v2_10, 0, 10, -1, 0, { 0, 0, 0 } },
+    { s285, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
 };
 static void *(*const gt2[])(void *) = { g_vfg0006, g_vfg0007, g_vfg0008, g_vfg0009, g_vfg0010, g_vfg0011, g_vfg0012, g_vfg0013, g_vfg0014, g_vfg0015, g_vfg0016, g_vfg0017 };
 static void (*const pt2[])(void *, const void *) = { p_vfp0006, p_vfp0007, p_vfp0008, p_vfp0009, p_vfp0010, p_vfp0011, p_vfp0012, p_vfp0013, p_vfp0014, p_vfp0015, p_vfp0016, p_vfp0017 };
@@ -695,59 +697,59 @@ static const uint8_t d2[] = { 0, 1, 1, 10, 8, 3, 0, 0, 0, 0, 0, 0, 0, 0 };
 static const uint8_t n2[] = { 0, 1, 1, 10, 8, 3, 0, 0, 2, 0, 1, 0, 0, 3, 0, 0, 2, 1, 1, 0, 0, 3, 0, 0, 2, 0, 1, 0, 2, 3, 0, 0, 2, 1, 1, 0, 2, 3, 0, 0, 2, 1, 1, 0, 2, 3, 0, 0, 2, 1, 1, 0, 8, 3, 0, 0, 2, 1, 1, 0, 4, 3, 0, 0, 2, 0, 1, 0, 4, 3, 0, 0, 2, 0, 1, 1, 1, 3, 0, 0, 2, 1, 1, 1, 1, 3, 0, 0, 2, 0, 1, 1, 0, 3, 0, 0, 2, 1, 1, 1, 0, 3, 0, 0, 2, 0, 1, 1, 2, 3, 0, 0, 2, 1, 1, 1, 2, 3, 0, 0, 2, 0, 1, 1, 3, 3, 0, 0, 2, 1, 1, 1, 3, 3, 0, 0, 2, 0, 1, 2, 3, 3, 0, 0, 2, 1, 1, 2, 3, 3, 0, 0, 2, 1, 1, 10, 8, 3, 0, 0, 2, 0, 1, 4, 0, 3, 0, 0, 2, 0, 1, 4, 2, 3, 0, 0, 2, 0, 1, 4, 4, 3, 0, 0, 2, 1, 1, 1, 1, 3, 0, 0, 2, 0, 0, 3, 8, 3, 0, 0, 2, 0, 0, 3, 8, 3, 0, 0, 2, 0, 0, 5, 3, 3, 0, 0, 2, 0, 0, 5, 0, 3, 0, 0, 1, 0, 0, 6, 5, 0, 0, 0, 1, 0, 0, 10, 5, 0, 0, 0, 1, 0, 0, 6, 6, 0, 0, 0, 1, 0, 0, 10, 6, 0, 0, 0, 1, 0, 0, 10, 7, 0, 0, 0, 1, 0, 0, 7, 5, 1, 0, 0, 1, 0, 0, 7, 5, 1, 0, 0, 1, 0, 0, 10, 6, 1, 0, 0, 1, 0, 0, 7, 6, 1, 0, 0, 1, 0, 0, 6, 6, 1, 0, 0, 1, 0, 0, 10, 7, 1, 0, 0, 1, 0, 0, 10, 7, 2, 0, 0, 1, 0, 0, 10, 8, 1, 0, 0, 1, 0, 0, 10, 8, 1, 0, 0, 1, 0, 0, 10, 8, 1, 0, 0, 1, 0, 0, 10, 8, 1, 0, 0, 1, 0, 0, 10, 7, 1, 0, 0, 1, 0, 0, 6, 5, 2, 0, 0, 1, 0, 0, 10, 5, 2, 0, 0, 1, 0, 0, 6, 6, 2, 0, 0, 1, 0, 0, 10, 7, 2, 0, 0, 1, 0, 0, 6, 7, 3, 0, 0, 1, 0, 0, 6, 7, 3, 0, 0, 1, 0, 0, 6, 7, 3, 0, 0, 0, 1, 1, 10, 8, 3, 1, 0 };
 
 /* morph */
-static const char *const v3_0[] = { s3, s285, s286, s287 };
-static const char *const v3_1[] = { s289, s290, s291, s292, s28, s293 };
-static const char *const v3_2[] = { s289, s295, s296, s297, s298, s299, s300 };
+static const char *const v3_0[] = { s3, s287, s288, s289 };
+static const char *const v3_1[] = { s291, s292, s293, s294, s28, s295 };
+static const char *const v3_2[] = { s291, s297, s298, s299, s300, s301, s302 };
 static const delta_fielddesc f3[] = {
     { s0, s1, v3_0, 0, 4, -1, 1, { 0, 0, 0 } },
-    { s288, s1, v3_1, 0, 6, -1, 0, { 0, 0, 0 } },
-    { s294, s1, v3_2, 0, 7, -1, 0, { 0, 0, 0 } },
+    { s290, s1, v3_1, 0, 6, -1, 0, { 0, 0, 0 } },
+    { s296, s1, v3_2, 0, 7, -1, 0, { 0, 0, 0 } },
 };
 static void *(*const gt3[])(void *) = { g_vfg0018, g_vfg0019, g_vfg0020 };
 static void (*const pt3[])(void *, const void *) = { p_vfp0018, p_vfp0019, p_vfp0020 };
 static const uint8_t d3[] = { 0, 0, 0 };
 
 /* word */
-static const char *const v4_1[] = { s289, s303, s304, s305, s306, s307, s308, s309, s310, s311, s312, s313, s314, s315, s316, s317, s318, s319, s320, s321, s322, s323, s324, s325, s326 };
-static const char *const v4_2[] = { s328, s329, s330, s331, s332, s333, s334, s291, s335, s336, s337, s338, s339, s292, s340, s341, s342, s343, s344, s345, s346, s347, s348, s349, s350, s351, s352, s353, s354, s355, s356, s357, s358, s359, s360, s361, s362, s363, s364, s365, s366, s367, s368, s369, s370, s371 };
-static const char *const v4_3[] = { s295, s373, s374, s375, s376 };
-static const char *const v4_4[] = { s378, s379, s380, s381, s382 };
-static const char *const v4_5[] = { s384, s385, s386, s387 };
-static const char *const v4_6[] = { s389, s28, s390 };
-static const char *const v4_8[] = { s19, s22, s393, s394, s395, s396, s214 };
-static const char *const v4_9[] = { s398, s399 };
-static const char *const v4_10[] = { s401, s402, s403, s404 };
+static const char *const v4_1[] = { s291, s305, s306, s307, s308, s309, s310, s311, s312, s313, s314, s315, s316, s317, s318, s319, s320, s321, s322, s323, s324, s325, s326, s327, s328 };
+static const char *const v4_2[] = { s330, s331, s332, s333, s334, s335, s336, s293, s337, s338, s339, s340, s341, s294, s342, s343, s344, s345, s346, s347, s348, s349, s350, s351, s352, s353, s354, s355, s356, s357, s358, s359, s360, s361, s362, s363, s364, s365, s366, s367, s368, s369, s370, s371, s372, s373 };
+static const char *const v4_3[] = { s297, s375, s376, s377, s378 };
+static const char *const v4_4[] = { s380, s381, s382, s383, s384 };
+static const char *const v4_5[] = { s386, s387, s388, s389 };
+static const char *const v4_6[] = { s391, s28, s392 };
+static const char *const v4_8[] = { s19, s22, s395, s396, s397, s398, s214 };
+static const char *const v4_9[] = { s400, s401 };
+static const char *const v4_10[] = { s403, s404, s405, s406 };
 static const delta_fielddesc f4[] = {
     { s0, s1, 0, 0, 0, -4, 1, { 0, 0, 0 } },
-    { s302, s1, v4_1, 0, 25, -1, 0, { 0, 0, 0 } },
-    { s327, s1, v4_2, 0, 46, -1, 0, { 0, 0, 0 } },
-    { s372, s1, v4_3, 0, 5, -1, 0, { 0, 0, 0 } },
-    { s377, s1, v4_4, 0, 5, -1, 0, { 0, 0, 0 } },
-    { s383, s1, v4_5, 0, 4, -1, 0, { 0, 0, 0 } },
-    { s388, s1, v4_6, 0, 3, -1, 0, { 0, 0, 0 } },
-    { s391, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
-    { s392, s1, v4_8, 0, 7, -1, 0, { 0, 0, 0 } },
-    { s397, s1, v4_9, 0, 2, -1, 0, { 0, 0, 0 } },
-    { s400, s1, v4_10, 0, 4, -1, 0, { 0, 0, 0 } },
-    { s405, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s304, s1, v4_1, 0, 25, -1, 0, { 0, 0, 0 } },
+    { s329, s1, v4_2, 0, 46, -1, 0, { 0, 0, 0 } },
+    { s374, s1, v4_3, 0, 5, -1, 0, { 0, 0, 0 } },
+    { s379, s1, v4_4, 0, 5, -1, 0, { 0, 0, 0 } },
+    { s385, s1, v4_5, 0, 4, -1, 0, { 0, 0, 0 } },
+    { s390, s1, v4_6, 0, 3, -1, 0, { 0, 0, 0 } },
+    { s393, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s394, s1, v4_8, 0, 7, -1, 0, { 0, 0, 0 } },
+    { s399, s1, v4_9, 0, 2, -1, 0, { 0, 0, 0 } },
+    { s402, s1, v4_10, 0, 4, -1, 0, { 0, 0, 0 } },
+    { s407, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
 };
 static void *(*const gt4[])(void *) = { g_vfg0021, g_vfg0022, g_vfg0023, g_vfg0024, g_vfg0025, g_vfg0026, g_vfg0027, g_vfg0028, g_vfg0029, g_vfg0030, g_vfg0031, g_vfg0032 };
 static void (*const pt4[])(void *, const void *) = { p_vfp0021, p_vfp0022, p_vfp0023, p_vfp0024, p_vfp0025, p_vfp0026, p_vfp0027, p_vfp0028, p_vfp0029, p_vfp0030, p_vfp0031, p_vfp0032 };
 static const uint8_t d4[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0 };
 
 /* inton_phr */
-static const char *const v5_1[] = { s68, s67, s71, s69, s407, s72, s408, s409, s410 };
-static const char *const v5_2[] = { s40, s43, s412, s413, s414, s415, s416, s401, s417 };
+static const char *const v5_1[] = { s68, s67, s71, s69, s409, s72, s410, s411, s412 };
+static const char *const v5_2[] = { s40, s43, s414, s415, s416, s417, s418, s403, s419 };
 static const char *const v5_3[] = { s22, s19 };
-static const char *const v5_4[] = { s420, s421 };
+static const char *const v5_4[] = { s422, s423 };
 static const delta_fielddesc f5[] = {
     { s0, s1, 0, 0, 0, -4, 1, { 0, 0, 0 } },
-    { s288, s1, v5_1, 0, 9, -1, 0, { 0, 0, 0 } },
-    { s411, s1, v5_2, 0, 9, -1, 0, { 0, 0, 0 } },
-    { s418, s1, v5_3, 0, 2, -1, 0, { 0, 0, 0 } },
-    { s419, s1, v5_4, 0, 2, -1, 0, { 0, 0, 0 } },
-    { s422, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
-    { s423, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s290, s1, v5_1, 0, 9, -1, 0, { 0, 0, 0 } },
+    { s413, s1, v5_2, 0, 9, -1, 0, { 0, 0, 0 } },
+    { s420, s1, v5_3, 0, 2, -1, 0, { 0, 0, 0 } },
+    { s421, s1, v5_4, 0, 2, -1, 0, { 0, 0, 0 } },
+    { s424, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s425, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
 };
 static void *(*const gt5[])(void *) = { g_vfg0033, g_vfg0034, g_vfg0035, g_vfg0036, g_vfg0037, g_vfg0038, g_vfg0039 };
 static void (*const pt5[])(void *, const void *) = { p_vfp0033, p_vfp0034, p_vfp0035, p_vfp0036, p_vfp0037, p_vfp0038, p_vfp0039 };
@@ -756,8 +758,6 @@ static const uint8_t d5[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 /* klatt */
 static const delta_fielddesc f6[] = {
     { s0, s1, 0, 0, 0, -4, 1, { 0, 0, 0 } },
-    { s425, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
-    { s426, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
     { s427, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
     { s428, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
     { s429, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
@@ -765,11 +765,13 @@ static const delta_fielddesc f6[] = {
     { s431, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
     { s432, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
     { s433, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
-    { s434, s435, 0, 0, 0, -3, 0, { 0, 0, 0 } },
-    { s436, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
-    { s437, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s434, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s435, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s436, s437, 0, 0, 0, -3, 0, { 0, 0, 0 } },
     { s438, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
     { s439, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s440, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
+    { s441, s1, 0, 0, 0, -4, 0, { 0, 0, 0 } },
 };
 static void *(*const gt6[])(void *) = { g_vfg0040, g_vfg0041, g_vfg0042, g_vfg0043, g_vfg0044, g_vfg0045, g_vfg0046, g_vfg0047, g_vfg0048, g_vfg0049, g_vfg0050, g_vfg0051, g_vfg0052, g_vfg0053, g_vfg0054 };
 static void (*const pt6[])(void *, const void *) = { p_vfp0040, p_vfp0041, p_vfp0042, p_vfp0043, p_vfp0044, p_vfp0045, p_vfp0046, p_vfp0047, p_vfp0048, p_vfp0049, p_vfp0050, p_vfp0051, p_vfp0052, p_vfp0053, p_vfp0054 };
@@ -807,21 +809,21 @@ delta_stmt ruru_vstmtbl[] = {
       0, 0, 1, 2, 0, 0, 0, { 39, 39 }, 0, 0, 1, 0 },
     { s231, f1, gt1, pt1, n1, d1,
       0, 0, 5, 5, 0, 0, 1, { 124, 124 }, 0, 0, 1, 0 },
-    { s284, f2, gt2, pt2, n2, d2,
+    { s286, f2, gt2, pt2, n2, d2,
       0, 0, 12, 14, 0, 0, 1, { 39, 39 }, 0, 0, 1, 0 },
-    { s301, f3, gt3, pt3, 0, d3,
+    { s303, f3, gt3, pt3, 0, d3,
       0, 0, 3, 3, 0, 0, 0, { 39, 39 }, 0, 0, 1, 0 },
-    { s406, f4, gt4, pt4, 0, d4,
+    { s408, f4, gt4, pt4, 0, d4,
       0, 0, 12, 16, 0, 0, 0, { 39, 39 }, 0, 0, 1, 0 },
-    { s424, f5, gt5, pt5, 0, d5,
+    { s426, f5, gt5, pt5, 0, d5,
       0, 0, 7, 10, 0, 0, 0, { 39, 39 }, 0, 0, 1, 0 },
-    { s440, f6, gt6, pt6, 0, d6,
+    { s442, f6, gt6, pt6, 0, d6,
       0, 0, 15, 32, 0, 0, 0, { 39, 39 }, 0, 0, 1, 0 },
-    { s441, f7, gt7, pt7, 0, d7,
+    { s443, f7, gt7, pt7, 0, d7,
       0, 0, 1, 2, 0, 0, 0, { 39, 39 }, 0, 0, 1, 0 },
-    { s442, f8, gt8, pt8, 0, d8,
+    { s444, f8, gt8, pt8, 0, d8,
       0, 0, 1, 2, 0, 0, 0, { 39, 39 }, 0, 0, 1, 0 },
-    { s443, f9, gt9, pt9, 0, d9,
+    { s445, f9, gt9, pt9, 0, d9,
       0, 0, 1, 2, 0, 0, 0, { 39, 39 }, 1, 0, 1, 0 },
 };
 

@@ -112,12 +112,18 @@ def check(dll):
         "лес": ".1lEs", "сел": ".1sEl", "съел": ".1syEl",
         "подъезд": ".0pH.1dyEst", "семья": ".0sI.1mya",
         "соловьи": ".0sx.0lH.1vyi", "вьюга": ".1vyu.0gx",
-        "кровь": ".1kFof", "тетрадь": ".0tIt.1Fat",
-        "просьба": ".1pFoz.0bx", "поезд": ".1po.0yIst",
+        "кровь": ".1krof", "тетрадь": ".0tI.1trat",
+        "просьба": ".1proz.0bx", "поезд": ".1po.0yIst",
         "мозг": ".1mosk", "дождь": ".1doSt", "свет": ".1svEt",
         "щука": ".1Su.0kx", "борщ": ".1boFrS", "хлеб": ".1QlEp",
         "сегодня": ".0sI.1vod.0nx", "много": ".1mno.0gx",
-        "строго": ".1stFo.0gx", "нового": ".1no.0vx.0vx",
+        "строго": ".1stro.0gx", "нового": ".1no.0vx.0vx",
+        "привет": ".0prI.1vEt", "дефис": ".0dI.1fis",
+        "мягкий": ".1maQ.0kIy", "мягче": ".1maQ.0CI",
+        "лёгкие": ".1loQ.0kI.0yI", "легче": ".1lEQ.0CI",
+        "мужчина": ".0mU.1Si.0nx", "шишка": ".1SXS.0kx",
+        "вокзал": ".0vHg.1zal", "футбол": ".0fUd.1bol",
+        "ложка": ".1loS.0kx", "нож": ".1noS", "сдать": ".1zdat",
         "озвучивание": ".0Hz.1vu.0CI.0vx.0nI.0yI",
         "озвучивает": ".0Hz.1vu.0CI.0vx.0yIt",
     }
@@ -134,7 +140,9 @@ def check(dll):
         expect("кот и дом", b"`[.1kot]`[.1I]`2 `[.1dom]")
         expect("кот open", b"`[.1kot]`2 `[.1o.0pxn]")
         expect("луг, дом", b"`[.1luk],`[.1dom]")
-        expect("из школы", b"`[.1Is]`2 `[.1Skol.0X]")
+        expect("из школы", b"`[.1IS]`2 `[.1Skol.0X]")
+        expect("из жизни", b"`[.1IZ]`2 `[.1ZXz.0nI]")
+        expect("без шапки", b"`[.1bIS]`2 `[.1Sap.0kI]")
         expect("под мостом", b"`[.1pxd]`2 `[.0mH.1stom]")
         english = builtin.read(dll, b"hello", lang=EN)
         expect("мир hello мир", b"`[.1miFr]" + english + b"`2 `[.1miFr]")
@@ -155,7 +163,8 @@ def check(dll):
         if a == b or len(a) != len(b):
             raise SystemExit("%s / %s: expected different sound at equal length"
                              % (hard, soft))
-    for text in ("city", "Hello world", "Windows", "open", "red", "Click here", "get it"):
+    for text in ("city", "Hello world", "Windows", "open", "red", "Click here",
+                 "get it", "fish", "ship", "free", "tree", "press enter"):
         if samples(dll, RU, text) != samples(dll, EN, text):
             raise SystemExit("US English samples changed in Russian: " + text)
     print("ruru: digits, symbols, phones, language change, hard/soft pairs and English PCM passed")

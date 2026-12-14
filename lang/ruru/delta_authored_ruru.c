@@ -1905,48 +1905,48 @@ uint8_t ruru_evv_authored_data[] = {
     98,
     /* lts_97, 1 bytes at 7083 */
     151,
-    /* lts_a0, 1 bytes at 7084 */
-    160,
-    /* lts_6c, 1 bytes at 7085 */
-    108,
-    /* lts_8d, 1 bytes at 7086 */
-    141,
-    /* lts_8f, 1 bytes at 7087 */
-    143,
-    /* lts_9f, 1 bytes at 7088 */
-    159,
-    /* lts_91, 1 bytes at 7089 */
-    145,
-    /* lts_75, 1 bytes at 7090 */
-    117,
-    /* lts_76, 1 bytes at 7091 */
-    118,
-    /* lts_84, 1 bytes at 7092 */
-    132,
-    /* lts_63, 1 bytes at 7093 */
-    99,
-    /* lts_6d, 1 bytes at 7094 */
-    109,
-    /* lts_77, 1 bytes at 7095 */
-    119,
-    /* lts_99, 1 bytes at 7096 */
-    153,
-    /* lts_64, 1 bytes at 7097 */
-    100,
-    /* lts_6e, 1 bytes at 7098 */
-    110,
-    /* lts_78, 1 bytes at 7099 */
-    120,
-    /* lts_86, 1 bytes at 7100 */
-    134,
-    /* lts_93, 1 bytes at 7101 */
-    147,
-    /* lts_65, 1 bytes at 7102 */
-    101,
-    /* lts_6f, 1 bytes at 7103 */
-    111,
-    /* lts_79, 1 bytes at 7104 */
+    /* lts_79, 1 bytes at 7084 */
     121,
+    /* lts_a0, 1 bytes at 7085 */
+    160,
+    /* lts_6c, 1 bytes at 7086 */
+    108,
+    /* lts_8d, 1 bytes at 7087 */
+    141,
+    /* lts_8f, 1 bytes at 7088 */
+    143,
+    /* lts_9f, 1 bytes at 7089 */
+    159,
+    /* lts_91, 1 bytes at 7090 */
+    145,
+    /* lts_75, 1 bytes at 7091 */
+    117,
+    /* lts_76, 1 bytes at 7092 */
+    118,
+    /* lts_84, 1 bytes at 7093 */
+    132,
+    /* lts_63, 1 bytes at 7094 */
+    99,
+    /* lts_6d, 1 bytes at 7095 */
+    109,
+    /* lts_77, 1 bytes at 7096 */
+    119,
+    /* lts_99, 1 bytes at 7097 */
+    153,
+    /* lts_64, 1 bytes at 7098 */
+    100,
+    /* lts_6e, 1 bytes at 7099 */
+    110,
+    /* lts_78, 1 bytes at 7100 */
+    120,
+    /* lts_86, 1 bytes at 7101 */
+    134,
+    /* lts_93, 1 bytes at 7102 */
+    147,
+    /* lts_65, 1 bytes at 7103 */
+    101,
+    /* lts_6f, 1 bytes at 7104 */
+    111,
     /* lts_87, 1 bytes at 7105 */
     135,
     /* lts_61, 1 bytes at 7106 */
@@ -2055,75 +2055,79 @@ uint8_t ruru_evv_authored_data[] = {
     133,157,131,
     /* lts_8583, 2 bytes at 7217 */
     133,131,
-    /* lts_7f84, 2 bytes at 7219 */
-    127,132,
-    /* say_1707, 2 bytes at 7221 */
-    23,7,
-    /* say_07, 1 bytes at 7223 */
+    /* lts_9d91, 2 bytes at 7219 */
+    157,145,
+    /* say_07, 1 bytes at 7221 */
     7,
-    /* lts_8365, 2 bytes at 7224 */
+    /* lts_8365, 2 bytes at 7222 */
     131,101,
-    /* say_040e, 2 bytes at 7226 */
+    /* say_040e, 2 bytes at 7224 */
     4,14,
-    /* lts_78a06e91, 4 bytes at 7228 */
+    /* lts_78a06e91, 4 bytes at 7226 */
     120,160,110,145,
-    /* say_040e2c, 3 bytes at 7232 */
+    /* say_040e2c, 3 bytes at 7230 */
     4,14,44,
-    /* lts_786e91, 3 bytes at 7235 */
+    /* lts_786e91, 3 bytes at 7233 */
     120,110,145,
-    /* lts_6297, 2 bytes at 7238 */
+    /* lts_6297, 2 bytes at 7236 */
     98,151,
-    /* say_0f, 1 bytes at 7240 */
+    /* say_0f, 1 bytes at 7238 */
     15,
-    /* lts_6279, 2 bytes at 7241 */
+    /* lts_6279, 2 bytes at 7239 */
     98,121,
-    /* say_10, 1 bytes at 7243 */
+    /* say_10, 1 bytes at 7241 */
     16,
-    /* lts_626f, 2 bytes at 7244 */
+    /* lts_626f, 2 bytes at 7242 */
     98,111,
-    /* lts_628377, 3 bytes at 7246 */
+    /* lts_628377, 3 bytes at 7244 */
     98,131,119,
-    /* say_0d15, 2 bytes at 7249 */
+    /* say_0d15, 2 bytes at 7247 */
     13,21,
-    /* lts_6e78a06e, 4 bytes at 7251 */
+    /* lts_6e78a06e, 4 bytes at 7249 */
     110,120,160,110,
-    /* lts_8578, 2 bytes at 7255 */
+    /* lts_8578, 2 bytes at 7253 */
     133,120,
-    /* lts_6e97, 2 bytes at 7257 */
+    /* lts_6e97, 2 bytes at 7255 */
     110,151,
-    /* lts_6e79, 2 bytes at 7259 */
+    /* lts_6e79, 2 bytes at 7257 */
     110,121,
-    /* lts_6e6f, 2 bytes at 7261 */
+    /* lts_6e6f, 2 bytes at 7259 */
     110,111,
-    /* lts_6e7877, 3 bytes at 7263 */
+    /* lts_6e7877, 3 bytes at 7261 */
     110,120,119,
-    /* say_0e15, 2 bytes at 7266 */
+    /* say_0e15, 2 bytes at 7264 */
     14,21,
-    /* lts_637765, 3 bytes at 7268 */
+    /* lts_6e78, 2 bytes at 7266 */
+    110,120,
+    /* lts_636c75, 3 bytes at 7268 */
+    99,108,117,
+    /* lts_637765, 3 bytes at 7271 */
     99,119,101,
-    /* say_15040e, 3 bytes at 7271 */
+    /* say_15040e, 3 bytes at 7274 */
     21,4,14,
-    /* lts_648365, 3 bytes at 7274 */
+    /* lts_648365, 3 bytes at 7277 */
     100,131,101,
-    /* say_0518040e, 4 bytes at 7277 */
+    /* say_0518040e, 4 bytes at 7280 */
     5,24,4,14,
-    /* say_05, 1 bytes at 7281 */
+    /* say_05, 1 bytes at 7284 */
     5,
-    /* say_0518, 2 bytes at 7282 */
+    /* say_0518, 2 bytes at 7285 */
     5,24,
-    /* lts_6f78, 2 bytes at 7284 */
+    /* lts_976f, 2 bytes at 7287 */
+    151,111,
+    /* lts_6f78, 2 bytes at 7289 */
     111,120,
-    /* say_1004, 2 bytes at 7286 */
+    /* say_1004, 2 bytes at 7291 */
     16,4,
-    /* lts_6c77, 2 bytes at 7288 */
+    /* lts_6c77, 2 bytes at 7293 */
     108,119,
-    /* lts_qu, 2 bytes at 7290 */
+    /* lts_qu, 2 bytes at 7295 */
     23,5,
-    /* lts_et, 2 bytes at 7292 */
+    /* lts_et, 2 bytes at 7297 */
     2,26,
-    /* lts_ette, 4 bytes at 7294 */
+    /* lts_ette, 4 bytes at 7299 */
     2,26,26,2,
-    /* say_071b, 2 bytes at 7298 */
+    /* say_071b, 2 bytes at 7303 */
     7,27,
 };
 

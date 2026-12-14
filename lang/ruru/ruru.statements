@@ -499,6 +499,8 @@ statement phone
     value shcha
     value rounded
     value central
+    value postalveolar
+    value labiodental
     end
   field duration
     where 12 12 2

@@ -9,6 +9,11 @@ rule ru_adjust_locus takes 1 from us_insv.obj
   if answer is not 0
     answer 0
   end
+  call testFldeq 2 1 1                       # vowel
+  if answer is 0
+    call ru_vowel_edges
+    call ZZlpta_load_vvg__setscan_0106r__2
+  end
   # ы has a higher tongue position than the reduced English X.
   call testFldeq 2 10 7                       # central
   if answer is 0
@@ -22,17 +27,76 @@ rule ru_adjust_locus takes 1 from us_insv.obj
   if answer is 0
     set global half 3086 to 2100
     set global half 3090 to 2150
-    set global half 3094 to 2700
-    set global half 3098 to 2750
+    set global half 3094 to 2710
+    set global half 3098 to 2760
+    set global half 3102 to 3510
+    set global half 3106 to 3510
+    set global half 2938 to 68                # A3F
+    set global half 2942 to 56                # A4F
+    answer 0
+  end
+  call testFldeq 2 10 8                       # ш or ж
+  if answer is 0
+    call testFldeq 2 4 1                      # fricative, not the т of что
+    if answer is 0
+      set global half 3086 to 1500
+      set global half 3090 to 1550
+      set global half 3094 to 2330
+      set global half 3098 to 2380
+      set global half 3102 to 3340
+      set global half 3106 to 3340
+      set global half 2938 to 68
+      set global half 2942 to 50
+      call testFldeq 2 0 16                   # ш, including devoiced ж
+      if answer is 0
+        add 2 to global half 2914              # AF
+      end
+    end
+    answer 0
+  end
+  call testFldeq 2 10 9                       # ф
+  if answer is 0
+    call ru_friction_f
     answer 0
   end
   call testFldeq 2 10 3                       # soft
   if answer is 0
+    call testFldeq 2 0 12                     # фь
+    if answer is 0
+      call ru_friction_f
+      answer 0
+    end
+    call testFldeq 2 0 20                     # мь
+    if answer is 0
+      set global half 3086 to 1100
+      set global half 3090 to 1770
+      set global half 3094 to 2200
+      set global half 3098 to 2380
+      answer 0
+    end
+    call testFldeq 2 0 25                     # ль
+    if answer is 0
+      set global half 3078 to 310
+      set global half 3082 to 295
+      set global half 3086 to 1550
+      set global half 3090 to 1720
+      set global half 3094 to 2450
+      set global half 3098 to 2550
+      answer 0
+    end
+    call testFldeq 2 0 24                     # рь after another consonant
+    if answer is 0
+      set global half 3086 to 1480
+      set global half 3090 to 1820
+      set global half 3094 to 2050
+      set global half 3098 to 2310
+      answer 0
+    end
     # A lip closure still lowers F2 relative to the tongue-tip series.
     call testFldeq 2 5 0                      # labial
     if answer is 0
-      set global half 3086 to 1800
-      set global half 3090 to 1950
+      set global half 3086 to 1480
+      set global half 3090 to 1680
     else
       set global half 3086 to 2000
       set global half 3090 to 2100
@@ -57,6 +121,123 @@ rule ru_adjust_locus takes 1 from us_insv.obj
     set global half 3098 to 2100
     set global half 3102 to 2800
     set global half 3110 to 3600
+  end
+  answer 0
+end
+
+# F2 colours the noise of х too. Keep ф diffuse at the lips and let
+# the following vowel supply the palatal transition in фи.
+rule ru_friction_f takes 1 from us_insv.obj
+  bare
+  afresh
+  call testFldeq 2 0 12
+  if answer is 0
+    set global half 3086 to 1080
+    set global half 3090 to 1200
+    add 2 to global half 2914                 # AF
+    set global half 2934 to 42                # A2F
+    set global half 2938 to 56                # A3F
+    set global half 2950 to 71                # bypass
+  end
+  answer 0
+end
+
+# A palatal release extends into the vowel. In particular English dark
+# l otherwise pulls the start of я down to the same locus as in ла.
+# Use the edges of the existing vowel, without inserting a glide.
+rule ru_vowel_edges takes 1 from us_insv.obj
+  bare
+  afresh
+  local vowel
+  set vowel to 0
+  call testFldeq 2 0 44                       # а
+  if answer is 0
+    set vowel to 1
+  end
+  call testFldeq 2 0 47                       # о
+  if answer is 0
+    set vowel to 2
+  end
+  call testFldeq 2 0 45                       # у
+  if answer is 0
+    set vowel to 3
+  end
+  call testFldeq 2 0 31                       # е
+  if answer is 0
+    set vowel to 4
+  end
+  call testFldeq 2 0 29                       # reduced и
+  if answer is 0
+    set vowel to 5
+  end
+  call testFldeq 2 0 46                       # reduced ю
+  if answer is 0
+    set vowel to 6
+  end
+  if vowel is 0
+    answer 0
+  end
+  call ZZlpta_load_vvg__setscan_0106l__2
+  if answer is 0
+    call testFldeq 2 10 3
+    if answer is not 0
+      call testFldeq 2 10 5
+    end
+    if answer is 0
+      if vowel is 1
+        set global half 3078 to 575
+        set global half 3082 to 750
+        set global half 3086 to 1710
+        set global half 3090 to 1140
+      end
+      if vowel is 2
+        set global half 3078 to 410
+        set global half 3086 to 1440
+        set global half 3090 to 865
+      end
+      if vowel is 3
+        set global half 3078 to 310
+        set global half 3082 to 330
+        set global half 3086 to 1610
+        set global half 3090 to 900
+      end
+      if vowel is 4
+        set global half 3078 to 455
+        set global half 3082 to 520
+        set global half 3086 to 1910
+        set global half 3090 to 1730
+      end
+      if vowel is 5
+        set global half 3086 to 1910
+        set global half 3090 to 1790
+      end
+      if vowel is 6
+        set global half 3086 to 1580
+        set global half 3090 to 1040
+      end
+    end
+  end
+  call ZZlpta_load_vvg__setscan_0106r__2
+  call advance_tok
+  if answer is 0
+    call testFldeq 2 10 3
+    if answer is 0
+      call testFldeq 2 0 25                   # before ль
+      if answer is 0
+        if vowel is 1
+          set global half 3090 to 1530
+        end
+        if vowel is 2
+          set global half 3090 to 1180
+        end
+        if vowel is 3
+          set global half 3090 to 1250
+        end
+        if vowel is 4
+          set global half 3090 to 1860
+        end
+      end
+    end
   end
   answer 0
 end

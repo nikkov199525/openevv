@@ -18,6 +18,7 @@ gmute means b c d f j k m p q s t v x z
 
 # Russian's, which the second half of this file is: see there.
 voiced means б д г з ж
+postalveolars means ж ш
 softening means ь и е ё ю я
 consonants means б в г д ж з й к л м н п р с т ф х ц ч ш щ
 nontrigger means в й л м н р а е ё и о у ы э ю я
@@ -160,7 +161,7 @@ letter в
 
 letter ф
   ф before softening   says f marked after soft
-  ф    says f
+  ф    says f marked after labiodental
 
 letter м
   м before softening   says m marked after soft
@@ -187,7 +188,11 @@ letter г
   г after е before о at end  says v      # его, моего
   г after ес before о́д says v
   г after ес before од says v            # сегодня
-  гк                   says Q k    # лёгкий, мягкий, легко
+  г before к           says Q      # лёгкий, мягкий, легко
+  г after я before ч   says Q      # мягче
+  г after ́я before ч  says Q
+  г after е before ч   says Q      # легче
+  г after ́е before ч  says Q
   г    says g
 
 letter к
@@ -211,8 +216,8 @@ letter т
 
 letter з
   з before softening   says z marked after soft
-  зж                   says Z       # изжить
-  зш                   says S       # низший
+  зж                   says Z marked after postalveolar  # изжить
+  зш                   says S marked after postalveolar  # низший
   зч                   says S marked after shcha  # извозчик
   здн                  says z n    # поздно, праздник
   з    says z
@@ -220,10 +225,11 @@ letter з
 letter с
   с before softening   says s marked after soft
   стьс after е before от says s      # шестьсот
-  сж                   says Z       # сжать
-  сш                   says S       # сшить
+  сж                   says Z marked after postalveolar  # сжать
+  сш                   says S marked after postalveolar  # сшить
   сч                   says S marked after shcha  # счастье, исчислить
   стн                  says s n    # честный, известно
+  ст before лив        says s      # счастливый
   с    says s
 
 letter н
@@ -239,20 +245,24 @@ letter р
   рдц                  says F r t s marked after trill  # сердце
   р before ь+vowel     says F marked after soft  # рьяно
   р before ь           says F r marked after soft
+  # A flap alone masks the release of the preceding stop in три, привет.
+  р after consonants before softening says r marked after soft
+  р after consonants before vowel says r marked after trill
   р before softening   says F marked after soft  # река
   р before vowel       says F marked after trill
   р    says F r marked after trill  # март
 
 letter ж
-  ж    says Z
+  жч after у           says S marked after shcha  # мужчина
+  ж    says Z marked after postalveolar
 
 letter ш
-  ш    says S
+  ш    says S marked after postalveolar
 
 letter ч
-  чт before о at start  says S t   # что, чтобы
-  чт after ин before о  says S t   # ничто
-  ч    says C
+  чт before о at start  says S t marked after postalveolar  # что, чтобы
+  чт after ин before о  says S t marked after postalveolar  # ничто
+  ч    says C marked after soft
 
 letter щ
   щ                    says S marked after shcha

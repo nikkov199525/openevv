@@ -96,6 +96,14 @@ rule ru_assimilate takes 3 from et_phnol.obj
   local carry
   local next
   local phone
+  local hiss
+  set hiss to 0
+  # In без шапки and из жизни the last dental adopts the place
+  # of the following fricative as well as its voice.
+  call letters_ruru_postalveolars_word_follows arg 2
+  if answer is 0
+    set hiss to 1
+  end
   set carry to 1
   call letters_ruru_voiced_word_follows arg 2
   if answer is 0
@@ -167,6 +175,20 @@ rule ru_assimilate takes 3 from et_phnol.obj
       set next to carry
       call ru_voice_partner carry
       set phone to answer
+      if hiss is 1
+        call testFldeq 2 0 13                  # з
+        if answer is not 0
+          call testFldeq 2 0 14                # с
+        end
+        if answer is 0
+          set hiss to 2
+          if carry is 1
+            set phone to 16                    # ш
+          else
+            set phone to 15                    # ж
+          end
+        end
+      end
     end
   place step
     call advance_tok
@@ -175,10 +197,15 @@ rule ru_assimilate takes 3 from et_phnol.obj
     end
     call savescptr 2 addr left
     if phone is not 0
-      # Both members of each pair have the same place and manner.
-      # Keep the duration, softness and syllable boundaries intact.
+      # Retain the duration, softness and syllable boundaries.
       call lpta_rpta_loadp addr left addr right
       call mark_s 2 0 phone 0
+      if hiss is 2
+        call lpta_rpta_loadp addr left addr right
+        call mark_s 2 5 3 0                   # palatal
+        call lpta_rpta_loadp addr left addr right
+        call mark_s 2 10 8 0                  # ш, ж
+      end
       call lpta_rpta_loadp addr left addr right
       if carry is 1
         call mark_s 2 2 1 0
@@ -186,6 +213,7 @@ rule ru_assimilate takes 3 from et_phnol.obj
         call mark_s 2 2 0 0
       end
     end
+    set hiss to 0
     set carry to next
   end
   match
