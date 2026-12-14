@@ -6,6 +6,8 @@ Only the middle one wants anything of IBM's. The gate, the harnesses that need n
 
 ## The gate
 
+Run `python3 test/lib/utf8-queue.py <library>` with a library that includes Russian to exercise the queue while the worker recodes UTF-8. It submits one to four fragments per utterance and waits for each of 240 utterances on one instance. If the worker adjusts the length outside the lock used by the sender, either update can be lost. That can leave `eciSynchronize` waiting with two empty queues. The test stops after 30 seconds without completing a group of twenty. The race depends on scheduling and can take several runs to reproduce.
+
 Russian has 207 cases of its own. IBM shipped no Russian original. The recorded answers for `ruru` come from this engine and include mixed Latin and Cyrillic text. In addition, run `python3 test/lib/ruru.py <library>` against a build with US English and Russian. It checks the ten digits and the Russian names of 78 signs with separate ECI submissions for the spelling commands and the text. It switches languages on one instance and compares the samples of English phrases in the two modes. A phoneme report alone cannot detect a change to the formant transitions in a hard/soft pair. Run `python3 test/ruru-acoustics.py <probe>` to check the targets in the first part of the vowel and the frication of ф, х, ш and щ. This uses the Klatt tap and needs no sound device, Praat or reference synthesiser. [Russian tuning and measurement](russian.md) describes the comparisons.
 
 `python3 test/upper-labels.py` checks that an explicit place and a generated branch target cannot share a label. `python3 test/tune.py <probe> <klattplay>` checks the console editor on a Russian word without playing any sound.

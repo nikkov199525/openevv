@@ -485,10 +485,15 @@ THIS void addTextRun(SynthThread *t, char *text, uint32_t len, int32_t seq,
        the count is in characters and the characters have just changed. */
     filtered = stw_filterText(t, source, (int32_t)ST_ENGINE_ID(t));
     len = filtered ? (uint32_t)strlen(filtered) : 0;
-    if (len < asked)
-        ST_PENDING(t) -= (int32_t)(asked - len);
-    else if (len > asked)
-        ST_PENDING(t) += (int32_t)(len - asked);
+    if (len != asked) {
+        /* postAndCommit can be counting the next message, including
+           synthesize itself. Losing either update would leave both
+           queues empty and the caller waiting for the final count. */
+        lock = ST_LOCK(t);
+        sy_mutexWait(lock, -1);
+        ST_PENDING(t) += (int32_t)len - (int32_t)asked;
+        sy_mutexRelease(lock);
+    }
 
     if (rz_addText(ST_ROMAN(t), filtered, (int32_t)len, last) == -1) {
         romanizer_error = 1;
